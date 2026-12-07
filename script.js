@@ -392,8 +392,8 @@ emptySubjects: "You haven't added any subjects yet 🌷",
         calendarSetting.value = savedCalendar;
 
         calendarSetting.addEventListener("change", function () {
-
-            localStorage.setItem("as-planer-calendar", this.value);
+localStorage.setItem
+            ("as-planer-calendar", this.value);
 
             window.dispatchEvent(
                 new Event("planner-calendar-changed")
@@ -1897,8 +1897,16 @@ emptySubjects: "You haven't added any subjects yet 🌷",
 
             remove.dataset.id = note.id;
 
+const edit = document.createElement("button");
 
-            details.append(content, date, remove);
+edit.type = "button";
+edit.textContent = "✏️";
+edit.className = "note-edit-btn";
+
+edit.dataset.action = "edit";
+edit.dataset.id = note.id;
+
+            details.append(content, date, edit, remove);
 
 
             toggle.addEventListener("click", function () {
@@ -1962,7 +1970,44 @@ emptySubjects: "You haven't added any subjects yet 🌷",
         );
 
         if (!button) return;
+// EDIT NOTE
+if (button.dataset.action === "edit") {
 
+    const noteId = button.dataset.id;
+
+    const note = notes.find(
+        item => item.id === noteId
+    );
+
+    if (!note) return;
+
+    const newTitle = prompt(
+        "عنوان جدید یادداشت:",
+        note.title
+    );
+
+    if (newTitle === null) return;
+
+    const newContent = prompt(
+        "متن جدید یادداشت:",
+        note.content
+    );
+
+    if (newContent === null) return;
+
+    if (!newTitle.trim() || !newContent.trim()) {
+        alert("عنوان و متن یادداشت نمی‌توانند خالی باشند.");
+        return;
+    }
+
+    note.title = newTitle.trim();
+    note.content = newContent.trim();
+
+    save();
+    render();
+
+    return;
+}
 
         notes = notes.filter(
             note => note.id !== button.dataset.id

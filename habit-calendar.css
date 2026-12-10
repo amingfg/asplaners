@@ -1,0 +1,675 @@
+/* ========================================
+   A.S.Planer - Habit Calendar Page
+   File: habit-calendar.css
+   Load AFTER style.css.
+   Every selector starts with "hc-" so it can
+   never collide with other pages.
+   Colors come from the variables in style.css
+   (--pink, --white, ...), so light/dark theme
+   works automatically via body.dark-mode.
+
+   Classes that JavaScript will add later:
+   - .hc-day (button) with states:
+       .is-done, .is-missed, .is-today, .is-future, .is-outside
+       (.is-outside = empty filler cell before day 1)
+   - .hc-overview-item rows: .hc-overview-name, .hc-overview-bar,
+       .hc-overview-fill, .hc-overview-percent
+======================================== */
+
+
+/* ========================================
+   1. PAGE-LEVEL VARIABLES
+======================================== */
+
+.hc-picker,
+.hc-stats,
+.hc-card {
+    --hc-radius: 18px;
+    --hc-soft-pink: #FCEEF3;
+    --hc-done: #6FBF92;
+    --hc-done-bg: #DDF2E5;
+    --hc-done-text: #2F7A52;
+    --hc-missed-bg: #F5F1F3;
+    --hc-input-bg: var(--background);
+}
+
+body.dark-mode .hc-picker,
+body.dark-mode .hc-stats,
+body.dark-mode .hc-card {
+    --hc-soft-pink: #302832;
+    --hc-done: #7CCBA0;
+    --hc-done-bg: #25382D;
+    --hc-done-text: #8FD6AB;
+    --hc-missed-bg: #2C2A30;
+    --hc-input-bg: #302D34;
+}
+
+
+/* ========================================
+   2. HABIT PICKER
+======================================== */
+
+.hc-picker {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--hc-radius);
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    animation: hcFadeUp 0.45s ease both;
+}
+
+.hc-picker-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.hc-picker-field label {
+    color: var(--gray);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hc-picker-field select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--light-gray);
+    border-radius: 11px;
+    background: var(--hc-input-bg);
+    color: var(--dark);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.hc-picker-field select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(215, 126, 157, 0.15);
+}
+
+.hc-picker-note {
+    flex: 2 1 280px;
+    min-width: 0;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.9;
+    padding: 10px 14px;
+    background: var(--hc-soft-pink);
+    border-radius: 12px;
+}
+
+
+/* ========================================
+   3. SUMMARY CARDS
+======================================== */
+
+.hc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.hc-stat-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--hc-radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    text-align: center;
+    min-width: 0;
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: hcFadeUp 0.5s ease both;
+}
+
+.hc-stat-card:nth-child(2) { animation-delay: 0.05s; }
+.hc-stat-card:nth-child(3) { animation-delay: 0.10s; }
+.hc-stat-card:nth-child(4) { animation-delay: 0.15s; }
+
+.hc-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--pink-shadow);
+}
+
+.hc-stat-icon {
+    font-size: 22px;
+    display: block;
+}
+
+.hc-stat-card h3 {
+    color: var(--pink);
+    font-size: 28px;
+    margin: 8px 0 4px;
+}
+
+.hc-stat-card p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* Progress meter inside the "month" card */
+
+.hc-meter {
+    width: 100%;
+    height: 8px;
+    margin-top: 12px;
+    background: var(--light-gray);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.hc-meter-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #D77E9D, #F0AEC4);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+
+/* ========================================
+   4. GENERIC CARD
+======================================== */
+
+.hc-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--hc-radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 22px;
+    min-width: 0;
+    animation: hcFadeUp 0.55s ease both;
+}
+
+.hc-card[hidden] {
+    display: none;
+}
+
+.hc-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.hc-card-heading h2 {
+    font-size: 20px;
+    color: var(--dark);
+}
+
+
+/* ========================================
+   5. MONTH NAVIGATION BAR
+======================================== */
+
+.hc-month-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.hc-month-center {
+    flex: 1 1 200px;
+    min-width: 0;
+    text-align: center;
+}
+
+.hc-month-title {
+    font-size: 20px;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.hc-month-sub {
+    margin-top: 4px;
+    color: var(--pink);
+    font-size: 13px;
+}
+
+.hc-month-sub:empty {
+    display: none;
+}
+
+.hc-nav-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 11px;
+    background: var(--light-pink);
+    color: var(--pink);
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.hc-nav-btn:hover {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: var(--pink-shadow);
+}
+
+.hc-today-btn {
+    border: 1px solid var(--pink);
+    background: transparent;
+    color: var(--pink);
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.hc-today-btn:hover {
+    background: var(--pink);
+    color: #fff;
+}
+
+
+/* ========================================
+   6. CALENDAR GRID
+======================================== */
+
+.hc-weekdays,
+.hc-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.hc-weekdays {
+    margin-bottom: 8px;
+}
+
+.hc-weekdays span {
+    padding: 6px 0;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hc-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    aspect-ratio: 1 / 0.82;
+    padding: 4px;
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    background: var(--hc-missed-bg);
+    color: var(--dark);
+    font: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition),
+                background var(--transition), border-color var(--transition);
+}
+
+.hc-day:hover {
+    transform: translateY(-2px);
+    border-color: var(--pink);
+    box-shadow: var(--pink-shadow);
+}
+
+.hc-day:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+}
+
+/* Small second date (for example the Gregorian day under the Persian one) */
+.hc-day small {
+    color: var(--gray);
+    font-size: 10px;
+    font-weight: normal;
+    line-height: 1;
+}
+
+/* Completed day */
+.hc-day.is-done {
+    background: var(--hc-done-bg);
+    border-color: var(--hc-done);
+    color: var(--hc-done-text);
+}
+
+.hc-day.is-done::after {
+    content: "✓";
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-end: 6px;
+    font-size: 11px;
+    color: var(--hc-done-text);
+}
+
+.hc-day.is-done small {
+    color: var(--hc-done-text);
+}
+
+/* Missed past day: soft, quiet look */
+.hc-day.is-missed {
+    background: var(--hc-missed-bg);
+}
+
+/* Today */
+.hc-day.is-today {
+    border: 2px solid var(--pink);
+    box-shadow: 0 0 0 3px rgba(215, 126, 157, 0.18);
+}
+
+/* Future days cannot be marked */
+.hc-day.is-future {
+    background: transparent;
+    border-style: dashed;
+    color: var(--gray);
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.hc-day.is-future:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--light-gray);
+}
+
+/* Empty filler cells before the first day of the month */
+.hc-day.is-outside {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   7. LEGEND & HINT
+======================================== */
+
+.hc-legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin: 18px 0 0;
+    padding: 0;
+}
+
+.hc-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.hc-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 5px;
+    border: 1px solid var(--light-gray);
+    flex-shrink: 0;
+}
+
+.hc-dot-done {
+    background: var(--hc-done-bg);
+    border-color: var(--hc-done);
+}
+
+.hc-dot-missed {
+    background: var(--hc-missed-bg);
+}
+
+.hc-dot-today {
+    background: transparent;
+    border: 2px solid var(--pink);
+}
+
+.hc-dot-future {
+    background: transparent;
+    border-style: dashed;
+    opacity: 0.7;
+}
+
+.hc-hint {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   8. ALL HABITS OVERVIEW
+======================================== */
+
+.hc-overview {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hc-overview-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: var(--hc-soft-pink);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.hc-overview-item:hover {
+    border-color: var(--pink);
+    transform: translateY(-2px);
+}
+
+.hc-overview-item.is-selected {
+    border-color: var(--pink);
+}
+
+.hc-overview-name {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.hc-overview-bar {
+    height: 8px;
+    background: var(--light-gray);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.hc-overview-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #6FBF92, #A5DDBB);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.hc-overview-percent {
+    min-width: 64px;
+    text-align: end;
+    color: var(--gray);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   9. EMPTY STATE
+======================================== */
+
+.hc-empty-card {
+    text-align: center;
+    color: var(--gray);
+    font-size: 15px;
+}
+
+.hc-empty-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.hc-empty-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pink-shadow);
+}
+
+
+/* ========================================
+   10. ANIMATION
+======================================== */
+
+@keyframes hcFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   11. RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+    .hc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .hc-card {
+        padding: 16px;
+    }
+
+    .hc-picker {
+        padding: 14px;
+    }
+
+    .hc-stat-card {
+        padding: 16px 10px;
+    }
+
+    .hc-stat-card h3 {
+        font-size: 24px;
+    }
+
+    .hc-weekdays,
+    .hc-grid {
+        gap: 5px;
+    }
+
+    .hc-day {
+        aspect-ratio: 1 / 1;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .hc-day small {
+        display: none;
+    }
+
+    .hc-day.is-done::after {
+        inset-block-start: 2px;
+        inset-inline-end: 4px;
+        font-size: 9px;
+    }
+
+    .hc-month-bar {
+        gap: 10px;
+    }
+
+    .hc-today-btn {
+        flex: 1 1 100%;
+    }
+
+    .hc-overview-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+    }
+
+    .hc-overview-bar {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 380px) {
+    .hc-stats {
+        gap: 10px;
+    }
+
+    .hc-weekdays,
+    .hc-grid {
+        gap: 3px;
+    }
+
+    .hc-weekdays span {
+        font-size: 10px;
+    }
+
+    .hc-day {
+        font-size: 12px;
+        border-radius: 8px;
+    }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .hc-picker,
+    .hc-stat-card,
+    .hc-card {
+        animation: none;
+    }
+
+    .hc-stat-card,
+    .hc-day,
+    .hc-overview-item,
+    .hc-meter-fill,
+    .hc-overview-fill,
+    .hc-empty-link {
+        transition: none;
+    }
+}

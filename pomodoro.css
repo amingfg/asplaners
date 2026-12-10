@@ -1,0 +1,829 @@
+/* ========================================
+   A.S.Planer - Focus Timer (Pomodoro) Page
+   File: pomodoro.css
+   Load AFTER style.css.
+   Every selector starts with "pm-" so it can
+   never collide with other pages.
+   Colors come from the variables in style.css
+   (--pink, --white, ...), so light/dark theme
+   works automatically via body.dark-mode.
+======================================== */
+
+
+/* ========================================
+   1. PAGE-LEVEL VARIABLES
+   --pm-accent changes with the timer mode:
+   the timer card gets data-mode="focus|short|long"
+   from JavaScript.
+======================================== */
+
+.pm-stats,
+.pm-layout {
+    --pm-radius: 18px;
+    --pm-soft-pink: #FCEEF3;
+    --pm-green: #39865A;
+    --pm-green-bg: #DDF2E5;
+    --pm-blue: #5B8DB8;
+    --pm-danger: #D94F83;
+    --pm-danger-bg: #FFE3ED;
+    --pm-input-bg: var(--background);
+}
+
+body.dark-mode .pm-stats,
+body.dark-mode .pm-layout {
+    --pm-soft-pink: #302832;
+    --pm-green: #8FD6AB;
+    --pm-green-bg: #25382D;
+    --pm-blue: #8DB8E0;
+    --pm-danger: #F3A8C2;
+    --pm-danger-bg: #503342;
+    --pm-input-bg: #302D34;
+}
+
+.pm-timer-card {
+    --pm-accent: var(--pink);
+    --pm-accent-soft: var(--light-pink);
+}
+
+.pm-timer-card[data-mode="short"] {
+    --pm-accent: var(--pm-green);
+    --pm-accent-soft: var(--pm-green-bg);
+}
+
+.pm-timer-card[data-mode="long"] {
+    --pm-accent: var(--pm-blue);
+    --pm-accent-soft: var(--pm-soft-pink);
+}
+
+/* Visible only to screen readers */
+
+.pm-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   2. TODAY STATISTICS
+======================================== */
+
+.pm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.pm-stat-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--pm-radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: pmFadeUp 0.45s ease both;
+}
+
+.pm-stat-card:nth-child(2) { animation-delay: 0.06s; }
+.pm-stat-card:nth-child(3) { animation-delay: 0.12s; }
+
+.pm-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--pink-shadow);
+}
+
+.pm-stat-icon {
+    font-size: 22px;
+    display: block;
+}
+
+.pm-stat-card h3 {
+    color: var(--pink);
+    font-size: 28px;
+    margin: 8px 0 4px;
+}
+
+.pm-stat-card p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   3. LAYOUT AND GENERIC CARD
+======================================== */
+
+.pm-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.pm-side {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.pm-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--pm-radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    min-width: 0;
+    animation: pmFadeUp 0.55s ease both;
+}
+
+.pm-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.pm-card-heading h2 {
+    font-size: 18px;
+    color: var(--dark);
+}
+
+
+/* ========================================
+   4. TIMER CARD
+======================================== */
+
+.pm-timer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+/* --- Mode tabs --- */
+
+.pm-modes {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    width: 100%;
+    max-width: 440px;
+    background: var(--background);
+    border: 1px solid var(--light-gray);
+    border-radius: 14px;
+}
+
+.pm-mode-btn {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.pm-mode-btn:hover {
+    background: var(--light-pink);
+    color: var(--pink);
+}
+
+.pm-mode-btn.is-active {
+    background: var(--pm-accent);
+    color: #fff;
+    font-weight: bold;
+    box-shadow: var(--pink-shadow);
+}
+
+/* --- Ring --- */
+
+.pm-ring {
+    position: relative;
+    width: min(100%, 300px);
+    aspect-ratio: 1;
+}
+
+.pm-ring-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transform: rotate(-90deg);
+}
+
+.pm-ring-track,
+.pm-ring-progress {
+    fill: none;
+    stroke-width: 9;
+}
+
+.pm-ring-track {
+    stroke: var(--light-gray);
+}
+
+/* Circumference of r=90 is about 565.49.
+   JavaScript changes stroke-dashoffset from 0 (full) to 565.49 (empty). */
+
+.pm-ring-progress {
+    stroke: var(--pm-accent);
+    stroke-linecap: round;
+    stroke-dasharray: 565.49;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.95s linear, stroke 0.4s ease;
+}
+
+.pm-ring.is-running {
+    animation: pmPulse 2.4s ease-in-out infinite;
+}
+
+.pm-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.pm-time {
+    direction: ltr;
+    font-size: clamp(38px, 12vw, 58px);
+    font-weight: bold;
+    color: var(--dark);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.pm-mode-label {
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: var(--pm-accent-soft);
+    color: var(--pm-accent);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* --- Cycle dots (JS creates .pm-dot elements) --- */
+
+.pm-cycle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 14px;
+}
+
+.pm-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--light-gray);
+    border: 2px solid var(--light-gray);
+    transition: all var(--transition);
+}
+
+.pm-dot.is-done {
+    background: var(--pink);
+    border-color: var(--pink);
+}
+
+.pm-dot.is-current {
+    background: transparent;
+    border-color: var(--pm-accent);
+    transform: scale(1.2);
+}
+
+/* --- Controls --- */
+
+.pm-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.pm-btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 14px;
+    font-size: 15px;
+}
+
+.pm-btn-ghost {
+    width: 48px;
+    height: 48px;
+    background: var(--light-pink);
+    color: var(--pink);
+    font-size: 20px;
+}
+
+.pm-btn-ghost:hover {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: var(--pink-shadow);
+}
+
+.pm-btn-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 150px;
+    height: 52px;
+    padding: 0 28px;
+    background: var(--pm-accent);
+    color: #fff;
+    font-weight: bold;
+}
+
+.pm-btn-main:hover {
+    box-shadow: var(--pink-shadow);
+    filter: brightness(0.97);
+    transform: translateY(-2px);
+}
+
+/* --- Activity selector --- */
+
+.pm-task {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pm-task label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.pm-task select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--light-gray);
+    border-radius: 11px;
+    background: var(--pm-input-bg);
+    color: var(--dark);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.pm-task select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(215, 126, 157, 0.15);
+}
+
+.pm-task small {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+
+/* ========================================
+   5. SETTINGS (details element)
+======================================== */
+
+.pm-settings summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.pm-settings summary::-webkit-details-marker {
+    display: none;
+}
+
+.pm-settings summary::after {
+    content: "⌄";
+    font-size: 20px;
+    color: var(--pink);
+    transition: transform 0.3s ease;
+}
+
+.pm-settings[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.pm-settings summary h2 {
+    font-size: 18px;
+    color: var(--dark);
+}
+
+.pm-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 18px;
+    animation: pmFadeUp 0.3s ease both;
+}
+
+.pm-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.pm-field label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+.pm-field input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--light-gray);
+    border-radius: 11px;
+    background: var(--pm-input-bg);
+    color: var(--dark);
+    font-size: 14px;
+    outline: none;
+    text-align: center;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.pm-field input[type="number"]:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(215, 126, 157, 0.15);
+}
+
+.pm-field input.has-error {
+    border-color: var(--pm-danger);
+}
+
+/* Checkboxes */
+
+.pm-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+.pm-check input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--pink);
+    cursor: pointer;
+}
+
+.pm-form-error {
+    background: var(--pm-danger-bg);
+    color: var(--pm-danger);
+    border: 1px solid var(--pm-danger);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    animation: pmShake 0.35s ease;
+}
+
+.pm-form-error[hidden] {
+    display: none;
+}
+
+.pm-form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.pm-save-btn,
+.pm-cancel-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pm-save-btn {
+    background: var(--pink);
+    color: #fff;
+}
+
+.pm-save-btn:hover {
+    box-shadow: var(--pink-shadow);
+    filter: brightness(0.97);
+}
+
+.pm-cancel-btn {
+    background: var(--light-gray);
+    color: var(--dark);
+}
+
+.pm-cancel-btn:hover {
+    filter: brightness(0.95);
+}
+
+
+/* ========================================
+   6. TODAY'S SESSIONS
+   JS creates: li > .pm-history-time,
+   .pm-history-info (> strong + small),
+   .pm-history-min
+======================================== */
+
+.pm-clear-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 8px 14px;
+    background: var(--pm-danger-bg);
+    color: var(--pm-danger);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pm-clear-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.96);
+}
+
+.pm-clear-btn[hidden] {
+    display: none;
+}
+
+.pm-history {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-inline-end: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink) var(--light-gray);
+}
+
+.pm-history li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--background);
+    border: 1px solid var(--light-gray);
+    border-radius: 13px;
+    animation: pmPop 0.35s ease both;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.pm-history li:hover {
+    border-color: var(--pink);
+    box-shadow: var(--pink-shadow);
+}
+
+.pm-history-time {
+    flex-shrink: 0;
+    direction: ltr;
+    padding: 4px 10px;
+    background: var(--pink);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pm-history-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pm-history-info strong {
+    display: block;
+    font-size: 13px;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.pm-history-info small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--gray);
+    overflow-wrap: anywhere;
+}
+
+.pm-history-min {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--pm-green);
+    white-space: nowrap;
+}
+
+.pm-empty {
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    padding: 14px 10px 4px;
+}
+
+.pm-empty[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   7. ANIMATIONS
+======================================== */
+
+@keyframes pmFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pmPop {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pmPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.015); }
+}
+
+@keyframes pmShake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-5px); }
+    75%      { transform: translateX(5px); }
+}
+
+
+/* ========================================
+   8. RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .pm-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pm-card {
+        padding: 18px;
+    }
+}
+
+
+/* ========================================
+   9. RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+    /* Statistics: three small cards side by side */
+
+    .pm-stats {
+        gap: 7px;
+        margin-bottom: 18px;
+    }
+
+    .pm-stat-card {
+        padding: 12px 6px;
+    }
+
+    .pm-stat-icon {
+        font-size: 18px;
+    }
+
+    .pm-stat-card h3 {
+        font-size: 20px;
+        margin: 6px 0 3px;
+    }
+
+    .pm-stat-card p {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .pm-layout,
+    .pm-side {
+        gap: 16px;
+    }
+
+    .pm-card {
+        padding: 14px;
+    }
+
+    .pm-timer-card {
+        gap: 18px;
+    }
+
+    .pm-mode-btn {
+        padding: 9px 4px;
+        font-size: 12px;
+    }
+
+    .pm-ring {
+        width: min(100%, 260px);
+    }
+
+    .pm-btn-main {
+        min-width: 0;
+        flex: 1;
+        padding: 0 16px;
+    }
+
+    .pm-controls {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .pm-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pm-history {
+        max-height: 300px;
+    }
+}
+
+
+/* ========================================
+   10. SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+    .pm-stat-card h3 {
+        font-size: 17px;
+    }
+
+    .pm-stat-card p {
+        font-size: 9px;
+    }
+
+    .pm-mode-btn {
+        font-size: 11px;
+    }
+
+    .pm-ring {
+        width: min(100%, 230px);
+    }
+
+    .pm-form-actions {
+        flex-direction: column;
+    }
+
+    .pm-history li {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ========================================
+   11. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pm-stat-card,
+    .pm-card,
+    .pm-form,
+    .pm-history li,
+    .pm-form-error,
+    .pm-ring.is-running {
+        animation: none !important;
+    }
+
+    .pm-ring-progress,
+    .pm-dot {
+        transition: none !important;
+    }
+}

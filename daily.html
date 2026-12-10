@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A.S.Planer | Daily Planner</title>
+    <link rel="icon" type="image/png" href="lo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Daily Planner page styles (independent file, prefix: dp-) -->
+    <link rel="stylesheet" href="daily.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+         SIDEBAR
+    ===================================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>A.S.Planer</h1>
+            <span>PERSONAL PLANNER</span>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button">
+            ☰
+            <span data-i18n="mainMenu">منوی اصلی</span>
+        </button>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span>🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>📅</span>
+                <span data-i18n="calendar">Calendar</span>
+            </a>
+
+            <!-- NEW: Daily Planner -->
+            <a href="daily.html" class="nav-link active">
+                <span>🕒</span>
+                <span data-dp-i18n="navDaily">برنامه‌ریز روزانه</span>
+            </a>
+
+            <a href="goals.html" class="nav-link">
+                <span>🎯</span>
+                <span data-i18n="goals">Goals</span>
+            </a>
+
+            <a href="habits.html" class="nav-link">
+                <span>🌱</span>
+                <span data-i18n="habits">Habits</span>
+            </a>
+
+            <a href="notes.html" class="nav-link">
+                <span>📝</span>
+                <span data-i18n="notes">Notes</span>
+            </a>
+
+            <a href="charts.html" class="nav-link">
+                <span>📊</span>
+                <span data-i18n="charts">Charts</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙️</span>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-dp-i18n="pageTitle">برنامه‌ریز روزانه 🕒</h1>
+                <p data-dp-i18n="pageSubtitle">ساعت‌های روزت رو مشخص کن و برای هر بازه برنامه بنویس 🌸</p>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html" class="profile-main-link">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="defaultAvatar">👤</span>
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+                    </div>
+
+                    <div class="profile-info">
+                        <p data-i18n="myProfile">My Profile</p>
+                        <span id="profileName">Your Name</span>
+                    </div>
+
+                </a>
+
+                <a href="profile.html" class="profile-edit-btn" title="Edit Profile">✏️</a>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             DATE PICKER BAR
+        ===================================== -->
+        <section class="dp-date-bar" aria-label="Date selection">
+
+            <button type="button" class="dp-nav-btn" id="dp-next-day"
+                    data-dp-i18n-aria="nextDay" aria-label="روز بعد">❮</button>
+
+            <div class="dp-date-center">
+                <label for="dp-date-input" class="dp-date-label" data-dp-i18n="pickDate">انتخاب تاریخ</label>
+                <input type="date" id="dp-date-input">
+            </div>
+
+            <button type="button" class="dp-nav-btn" id="dp-prev-day"
+                    data-dp-i18n-aria="prevDay" aria-label="روز قبل">❯</button>
+
+            <button type="button" class="dp-today-btn" id="dp-today-btn" data-dp-i18n="today">امروز</button>
+
+        </section>
+
+        <!-- =====================================
+             DAY STATISTICS
+        ===================================== -->
+        <section class="dp-stats" aria-label="Day statistics">
+
+            <div class="dp-stat-card">
+                <span class="dp-stat-icon">📋</span>
+                <h3 id="dp-stat-count">0</h3>
+                <p data-dp-i18n="statCount">فعالیت‌های ثبت‌شده</p>
+            </div>
+
+            <div class="dp-stat-card">
+                <span class="dp-stat-icon">⏱️</span>
+                <h3 id="dp-stat-hours">0</h3>
+                <p data-dp-i18n="statHours">مجموع ساعت برنامه‌ریزی</p>
+            </div>
+
+            <div class="dp-stat-card">
+                <span class="dp-stat-icon">🧩</span>
+                <h3 id="dp-stat-free">10</h3>
+                <p data-dp-i18n="statFree">ستون خالی</p>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PLANNER TABLE (10 columns)
+        ===================================== -->
+        <section class="dp-table-section" aria-labelledby="dp-table-title">
+
+            <div class="dp-table-heading">
+                <h2 id="dp-table-title" data-dp-i18n="tableTitle">جدول برنامه امروز 🌷</h2>
+                <button type="button" class="dp-add-btn" id="dp-add-btn">
+                    <span aria-hidden="true">+</span>
+                    <span data-dp-i18n="addActivity">افزودن فعالیت</span>
+                </button>
+            </div>
+
+            <div class="dp-table-scroll" id="dp-table-scroll">
+
+                <table class="dp-table" id="dp-table">
+
+                    <thead>
+
+                        <!-- Row 1: date information (spans all 10 columns) -->
+                        <tr class="dp-date-row">
+                            <th colspan="10" scope="colgroup">
+
+                                <div class="dp-date-info">
+
+                                    <div class="dp-date-info-item">
+                                        <span class="dp-date-info-label" data-dp-i18n="weekday">روز هفته</span>
+                                        <strong id="dp-info-weekday">—</strong>
+                                    </div>
+
+                                    <div class="dp-date-info-item">
+                                        <span class="dp-date-info-label" data-dp-i18n="persianDate">تاریخ شمسی</span>
+                                        <strong id="dp-info-persian">—</strong>
+                                    </div>
+
+                                    <div class="dp-date-info-item">
+                                        <span class="dp-date-info-label" data-dp-i18n="islamicDate">تاریخ قمری</span>
+                                        <strong id="dp-info-islamic">—</strong>
+                                    </div>
+
+                                    <div class="dp-date-info-item">
+                                        <span class="dp-date-info-label" data-dp-i18n="gregorianDate">تاریخ میلادی</span>
+                                        <strong id="dp-info-gregorian">—</strong>
+                                    </div>
+
+                                </div>
+
+                            </th>
+                        </tr>
+
+                        <!-- Row 2: column headers -->
+                        <tr class="dp-head-row">
+                            <th scope="col">1</th>
+                            <th scope="col">2</th>
+                            <th scope="col">3</th>
+                            <th scope="col">4</th>
+                            <th scope="col">5</th>
+                            <th scope="col">6</th>
+                            <th scope="col">7</th>
+                            <th scope="col">8</th>
+                            <th scope="col">9</th>
+                            <th scope="col">10</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+                        <!-- Single data row: each cell is one activity slot.
+                             JavaScript fills the cells; empty cells show the "+" button. -->
+                        <tr class="dp-slot-row">
+                            <td class="dp-slot" data-slot="0"></td>
+                            <td class="dp-slot" data-slot="1"></td>
+                            <td class="dp-slot" data-slot="2"></td>
+                            <td class="dp-slot" data-slot="3"></td>
+                            <td class="dp-slot" data-slot="4"></td>
+                            <td class="dp-slot" data-slot="5"></td>
+                            <td class="dp-slot" data-slot="6"></td>
+                            <td class="dp-slot" data-slot="7"></td>
+                            <td class="dp-slot" data-slot="8"></td>
+                            <td class="dp-slot" data-slot="9"></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="dp-empty-message" id="dp-empty-message" data-dp-i18n="emptyDay">
+                برای این روز هنوز فعالیتی ثبت نکردی 🌸
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================
+     ADD / EDIT ACTIVITY DIALOG
+===================================== -->
+<dialog class="dp-dialog" id="dp-dialog" aria-labelledby="dp-dialog-title">
+
+    <form id="dp-form" class="dp-form" method="dialog" novalidate>
+
+        <div class="dp-dialog-header">
+            <h2 id="dp-dialog-title" data-dp-i18n="dialogAddTitle">افزودن فعالیت جدید</h2>
+            <button type="button" class="dp-close-btn" id="dp-close-btn"
+                    data-dp-i18n-aria="close" aria-label="بستن">✕</button>
+        </div>
+
+        <!-- Hidden field: the slot being edited (empty = new activity) -->
+        <input type="hidden" id="dp-field-id">
+
+        <div class="dp-form-row">
+
+            <div class="dp-field">
+                <label for="dp-field-start" data-dp-i18n="startTime">ساعت شروع</label>
+                <input type="time" id="dp-field-start" required>
+            </div>
+
+            <div class="dp-field">
+                <label for="dp-field-end" data-dp-i18n="endTime">ساعت پایان</label>
+                <input type="time" id="dp-field-end" required>
+            </div>
+
+        </div>
+
+        <div class="dp-field">
+            <label for="dp-field-title" data-dp-i18n="activityTitle">عنوان فعالیت</label>
+            <input type="text" id="dp-field-title" maxlength="60" autocomplete="off"
+                   data-dp-i18n-placeholder="titlePlaceholder"
+                   placeholder="مثلاً مطالعه ریاضی..." required>
+        </div>
+
+        <div class="dp-field">
+            <label for="dp-field-desc">
+                <span data-dp-i18n="activityDesc">توضیحات</span>
+                <small data-dp-i18n="optional">(اختیاری)</small>
+            </label>
+            <textarea id="dp-field-desc" rows="3" maxlength="300"
+                      data-dp-i18n-placeholder="descPlaceholder"
+                      placeholder="جزئیات بیشتر درباره این فعالیت..."></textarea>
+        </div>
+
+        <!-- Validation message (overlap, invalid time, ...) -->
+        <p class="dp-form-error" id="dp-form-error" role="alert" hidden></p>
+
+        <div class="dp-form-actions">
+            <button type="submit" class="dp-save-btn" id="dp-save-btn" data-dp-i18n="save">ذخیره</button>
+            <button type="button" class="dp-cancel-btn" id="dp-cancel-btn" data-dp-i18n="cancel">انصراف</button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+<script src="script.js"></script>
+<script src="nav-links.js"></script>
+<script src="profile.js" defer></script>
+<!-- Daily Planner logic (independent file, wrapped in its own IIFE) -->
+<script src="daily.js"></script>
+
+</body>
+</html>

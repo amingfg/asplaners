@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A.S.Planer | Class Timetable</title>
+    <link rel="icon" type="image/png" href="lo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Class Timetable page styles (independent file, prefix: tt-) -->
+    <link rel="stylesheet" href="timetable.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+         SIDEBAR
+    ===================================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>A.S.Planer</h1>
+            <span>PERSONAL PLANNER</span>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button">
+            ☰
+            <span data-i18n="mainMenu">منوی اصلی</span>
+        </button>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span>🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>📅</span>
+                <span data-i18n="calendar">Calendar</span>
+            </a>
+
+            <!-- New pages (text is translated by timetable.js) -->
+            <a href="daily.html" class="nav-link">
+                <span>🕒</span>
+                <span data-tt-i18n="navDaily">برنامه‌ریز روزانه</span>
+            </a>
+
+            <a href="weekly.html" class="nav-link">
+                <span>📈</span>
+                <span data-tt-i18n="navWeekly">مرور هفتگی</span>
+            </a>
+
+            <a href="pomodoro.html" class="nav-link">
+                <span>⏲️</span>
+                <span data-tt-i18n="navPomodoro">تایمر تمرکز</span>
+            </a>
+
+            <!-- NEW: Class Timetable -->
+            <a href="timetable.html" class="nav-link active">
+                <span>🏫</span>
+                <span data-tt-i18n="navTimetable">برنامه‌ی هفتگی درسی</span>
+            </a>
+
+            <a href="goals.html" class="nav-link">
+                <span>🎯</span>
+                <span data-i18n="goals">Goals</span>
+            </a>
+
+            <a href="habits.html" class="nav-link">
+                <span>🌱</span>
+                <span data-i18n="habits">Habits</span>
+            </a>
+
+            <a href="notes.html" class="nav-link">
+                <span>📝</span>
+                <span data-i18n="notes">Notes</span>
+            </a>
+
+            <a href="charts.html" class="nav-link">
+                <span>📊</span>
+                <span data-i18n="charts">Charts</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙️</span>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-tt-i18n="pageTitle">برنامه‌ی هفتگی درسی 🏫</h1>
+                <p data-tt-i18n="pageSubtitle">کلاس‌های ثابت هفته‌ات رو یک بار بنویس و همیشه جلوی چشمت باشه 🌸</p>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html" class="profile-main-link">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="defaultAvatar">👤</span>
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+                    </div>
+
+                    <div class="profile-info">
+                        <p data-i18n="myProfile">My Profile</p>
+                        <span id="profileName">Your Name</span>
+                    </div>
+
+                </a>
+
+                <a href="profile.html" class="profile-edit-btn" title="Edit Profile">✏️</a>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             SUMMARY CARDS
+        ===================================== -->
+        <section class="tt-stats" aria-label="Timetable summary">
+
+            <div class="tt-stat-card">
+                <span class="tt-stat-icon">📚</span>
+                <h3 id="tt-stat-classes">0</h3>
+                <p data-tt-i18n="statClasses">کلاس در هفته</p>
+            </div>
+
+            <div class="tt-stat-card">
+                <span class="tt-stat-icon">⏱️</span>
+                <h3 id="tt-stat-hours">0</h3>
+                <p data-tt-i18n="statHours">ساعت کلاس در هفته</p>
+            </div>
+
+            <div class="tt-stat-card">
+                <span class="tt-stat-icon">🗓️</span>
+                <h3 id="tt-stat-days">0</h3>
+                <p data-tt-i18n="statDays">روز دارای کلاس</p>
+            </div>
+
+            <div class="tt-stat-card">
+                <span class="tt-stat-icon">⏭️</span>
+                <h3 id="tt-stat-next">—</h3>
+                <p data-tt-i18n="statNext">کلاس بعدی</p>
+                <small id="tt-stat-next-sub"></small>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             TOOLBAR
+        ===================================== -->
+        <section class="tt-toolbar" aria-label="Timetable tools">
+
+            <button type="button" class="tt-add-btn" id="tt-add-btn">
+                <span aria-hidden="true">＋</span>
+                <span data-tt-i18n="addClass">افزودن کلاس</span>
+            </button>
+
+            <!-- Filter by subject (options are filled by JavaScript) -->
+            <div class="tt-filter">
+                <label for="tt-filter-subject" data-tt-i18n="filterLabel">نمایش درس:</label>
+                <select id="tt-filter-subject">
+                    <option value="" data-tt-i18n="filterAll">همه‌ی درس‌ها</option>
+                </select>
+            </div>
+
+            <button type="button" class="tt-clear-btn" id="tt-clear-btn" data-tt-i18n="clearAll" hidden>
+                پاک کردن همه
+            </button>
+
+        </section>
+
+        <!-- =====================================
+             WEEK GRID (Saturday to Friday)
+             JavaScript fills day names, today's mark and class cards.
+        ===================================== -->
+        <section class="tt-card" aria-labelledby="tt-week-title">
+
+            <div class="tt-card-heading">
+                <h2 id="tt-week-title" data-tt-i18n="weekTitle">هفته‌ی من 🌷</h2>
+            </div>
+
+            <div class="tt-week" id="tt-week">
+
+                <section class="tt-day" data-day="0" aria-label="Saturday">
+                    <header class="tt-day-head">
+                        <h3 class="tt-day-name"></h3>
+                        <span class="tt-day-count"></span>
+                    </header>
+                    <ul class="tt-day-list"></ul>
+                    <p class="tt-day-empty"></p>
+                </section>
+
+                <section class="tt-day" data-day="1" aria-label="Sunday">
+                    <header class="tt-day-head">
+                        <h3 class="tt-day-name"></h3>
+                        <span class="tt-day-count"></span>
+                    </header>
+                    <ul class="tt-day-list"></ul>
+                    <p class="tt-day-empty"></p>
+                </section>
+
+                <section class="tt-day" data-day="2" aria-label="Monday">
+                    <header class="tt-day-head">
+                        <h3 class="tt-day-name"></h3>
+                        <span class="tt-day-count"></span>
+                    </header>
+                    <ul class="tt-day-list"></ul>
+                    <p class="tt-day-empty"></p>
+                </section>
+
+                <section class="tt-day" data-day="3" aria-label="Tuesday">
+                    <header class="tt-day-head">
+                        <h3 class="tt-day-name"></h3>
+                        <span class="tt-day-count"></span>
+                    </header>
+                    <ul class="tt-day-list"></ul>
+                    <p class="tt-day-empty"></p>
+                </section>
+
+                <section class="tt-day" data-day="4" aria-label="Wednesday">
+                    <header class="tt-day-head">
+                        <h3 class="tt-day-name"></h3>
+                        <span class="tt-day-count"></span>
+                    </header>
+                    <ul class="tt-day-list"></ul>
+                    <p class="tt-day-empty"></p>
+                </section>
+
+                <section class="tt-day" data-day="5" aria-label="Thursday">
+                    <header class="tt-day-head">
+                        <h3 class="tt-day-name"></h3>
+                        <span class="tt-day-count"></span>
+                    </header>
+                    <ul class="tt-day-list"></ul>
+                    <p class="tt-day-empty"></p>
+                </section>
+
+                <section class="tt-day" data-day="6" aria-label="Friday">
+                    <header class="tt-day-head">
+                        <h3 class="tt-day-name"></h3>
+                        <span class="tt-day-count"></span>
+                    </header>
+                    <ul class="tt-day-list"></ul>
+                    <p class="tt-day-empty"></p>
+                </section>
+
+            </div>
+
+            <p class="tt-empty" id="tt-empty" data-tt-i18n="emptyWeek" hidden>
+                هنوز کلاسی ثبت نکردی. با «افزودن کلاس» شروع کن 🌸
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             ADD / EDIT CLASS DIALOG
+        ===================================== -->
+        <dialog class="tt-dialog" id="tt-dialog" aria-labelledby="tt-dialog-title">
+
+            <form class="tt-form" id="tt-form" method="dialog" novalidate>
+
+                <div class="tt-dialog-head">
+                    <h2 id="tt-dialog-title" data-tt-i18n="dialogAdd">افزودن کلاس</h2>
+                    <button type="button" class="tt-close-btn" id="tt-close-btn"
+                            data-tt-i18n-aria="close" aria-label="بستن">✕</button>
+                </div>
+
+                <div class="tt-field">
+                    <label for="tt-subject" data-tt-i18n="fieldSubject">نام درس</label>
+                    <!-- Suggestions come from the subjects saved on the Charts page -->
+                    <input type="text" id="tt-subject" list="tt-subject-list" maxlength="40"
+                           autocomplete="off" data-tt-i18n-placeholder="phSubject" placeholder="مثلاً ریاضی">
+                    <datalist id="tt-subject-list"></datalist>
+                </div>
+
+                <div class="tt-field">
+                    <label for="tt-day" data-tt-i18n="fieldDay">روز هفته</label>
+                    <select id="tt-day">
+                        <option value="0"></option>
+                        <option value="1"></option>
+                        <option value="2"></option>
+                        <option value="3"></option>
+                        <option value="4"></option>
+                        <option value="5"></option>
+                        <option value="6"></option>
+                    </select>
+                </div>
+
+                <div class="tt-field-row">
+                    <div class="tt-field">
+                        <label for="tt-start" data-tt-i18n="fieldStart">شروع</label>
+                        <input type="time" id="tt-start" value="08:00">
+                    </div>
+
+                    <div class="tt-field">
+                        <label for="tt-end" data-tt-i18n="fieldEnd">پایان</label>
+                        <input type="time" id="tt-end" value="09:30">
+                    </div>
+                </div>
+
+                <div class="tt-field">
+                    <label for="tt-place" data-tt-i18n="fieldPlace">مکان / معلم (اختیاری)</label>
+                    <input type="text" id="tt-place" maxlength="40" autocomplete="off"
+                           data-tt-i18n-placeholder="phPlace" placeholder="مثلاً کلاس ۲۰۳ - خانم احمدی">
+                </div>
+
+                <div class="tt-field">
+                    <span class="tt-label" id="tt-color-label" data-tt-i18n="fieldColor">رنگ</span>
+                    <!-- Color choices (JavaScript marks the selected one) -->
+                    <div class="tt-colors" id="tt-colors" role="radiogroup" aria-labelledby="tt-color-label">
+                        <button type="button" class="tt-color" data-color="pink" role="radio" aria-checked="true"></button>
+                        <button type="button" class="tt-color" data-color="purple" role="radio" aria-checked="false"></button>
+                        <button type="button" class="tt-color" data-color="blue" role="radio" aria-checked="false"></button>
+                        <button type="button" class="tt-color" data-color="green" role="radio" aria-checked="false"></button>
+                        <button type="button" class="tt-color" data-color="orange" role="radio" aria-checked="false"></button>
+                        <button type="button" class="tt-color" data-color="gray" role="radio" aria-checked="false"></button>
+                    </div>
+                </div>
+
+                <p class="tt-form-error" id="tt-form-error" role="alert" hidden></p>
+
+                <div class="tt-dialog-actions">
+                    <button type="button" class="tt-delete-btn" id="tt-delete-btn" data-tt-i18n="delete" hidden>حذف</button>
+                    <button type="button" class="tt-cancel-btn" id="tt-cancel-btn" data-tt-i18n="cancel">انصراف</button>
+                    <button type="submit" class="tt-save-btn" data-tt-i18n="save">ذخیره</button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+    </main>
+
+</div>
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+<script src="script.js"></script>
+<script src="nav-links.js"></script>
+<script src="profile.js" defer></script>
+<!-- Class Timetable logic (independent file, wrapped in its own IIFE) -->
+<script src="timetable.js"></script>
+
+</body>
+</html>

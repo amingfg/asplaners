@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A.S.Planer | Focus Timer</title>
+    <link rel="icon" type="image/png" href="lo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Focus Timer page styles (independent file, prefix: pm-) -->
+    <link rel="stylesheet" href="pomodoro.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+         SIDEBAR
+    ===================================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>A.S.Planer</h1>
+            <span>PERSONAL PLANNER</span>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button">
+            ☰
+            <span data-i18n="mainMenu">منوی اصلی</span>
+        </button>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span>🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>📅</span>
+                <span data-i18n="calendar">Calendar</span>
+            </a>
+
+            <!-- New pages (their text is translated by pomodoro.js) -->
+            <a href="daily.html" class="nav-link">
+                <span>🕒</span>
+                <span data-pm-i18n="navDaily">برنامه‌ریز روزانه</span>
+            </a>
+
+            <a href="weekly.html" class="nav-link">
+                <span>📈</span>
+                <span data-pm-i18n="navWeekly">مرور هفتگی</span>
+            </a>
+
+            <!-- NEW: Focus Timer -->
+            <a href="pomodoro.html" class="nav-link active">
+                <span>⏲️</span>
+                <span data-pm-i18n="navPomodoro">تایمر تمرکز</span>
+            </a>
+
+            <a href="goals.html" class="nav-link">
+                <span>🎯</span>
+                <span data-i18n="goals">Goals</span>
+            </a>
+
+            <a href="habits.html" class="nav-link">
+                <span>🌱</span>
+                <span data-i18n="habits">Habits</span>
+            </a>
+
+            <a href="notes.html" class="nav-link">
+                <span>📝</span>
+                <span data-i18n="notes">Notes</span>
+            </a>
+
+            <a href="charts.html" class="nav-link">
+                <span>📊</span>
+                <span data-i18n="charts">Charts</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙️</span>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-pm-i18n="pageTitle">تایمر تمرکز ⏲️</h1>
+                <p data-pm-i18n="pageSubtitle">با روش پومودورو تمرکز کن و زمان کار واقعی‌ت رو ثبت کن 🌸</p>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html" class="profile-main-link">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="defaultAvatar">👤</span>
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+                    </div>
+
+                    <div class="profile-info">
+                        <p data-i18n="myProfile">My Profile</p>
+                        <span id="profileName">Your Name</span>
+                    </div>
+
+                </a>
+
+                <a href="profile.html" class="profile-edit-btn" title="Edit Profile">✏️</a>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             TODAY STATISTICS
+        ===================================== -->
+        <section class="pm-stats" aria-label="Today statistics">
+
+            <div class="pm-stat-card">
+                <span class="pm-stat-icon">🍅</span>
+                <h3 id="pm-stat-sessions">0</h3>
+                <p data-pm-i18n="statSessions">دوره‌های تمرکز امروز</p>
+            </div>
+
+            <div class="pm-stat-card">
+                <span class="pm-stat-icon">⏱️</span>
+                <h3 id="pm-stat-minutes">0</h3>
+                <p data-pm-i18n="statMinutes">دقیقه تمرکز امروز</p>
+            </div>
+
+            <div class="pm-stat-card">
+                <span class="pm-stat-icon">🔥</span>
+                <h3 id="pm-stat-streak">0</h3>
+                <p data-pm-i18n="statStreak">روزهای پیاپی تمرکز</p>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             TIMER + SIDE COLUMN
+        ===================================== -->
+        <section class="pm-layout">
+
+            <!-- ---------- TIMER CARD ---------- -->
+            <article class="pm-card pm-timer-card" aria-labelledby="pm-timer-title">
+
+                <h2 class="pm-sr-only" id="pm-timer-title" data-pm-i18n="timerTitle">تایمر</h2>
+
+                <!-- Mode tabs -->
+                <div class="pm-modes" role="tablist" aria-label="Timer mode">
+
+                    <button type="button" class="pm-mode-btn is-active" role="tab"
+                            id="pm-mode-focus" data-mode="focus" aria-selected="true"
+                            data-pm-i18n="modeFocus">تمرکز</button>
+
+                    <button type="button" class="pm-mode-btn" role="tab"
+                            id="pm-mode-short" data-mode="short" aria-selected="false"
+                            data-pm-i18n="modeShort">استراحت کوتاه</button>
+
+                    <button type="button" class="pm-mode-btn" role="tab"
+                            id="pm-mode-long" data-mode="long" aria-selected="false"
+                            data-pm-i18n="modeLong">استراحت بلند</button>
+
+                </div>
+
+                <!-- Circular progress + time -->
+                <div class="pm-ring" id="pm-ring">
+
+                    <svg class="pm-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+                        <circle class="pm-ring-track" cx="100" cy="100" r="90"></circle>
+                        <circle class="pm-ring-progress" id="pm-ring-progress" cx="100" cy="100" r="90"></circle>
+                    </svg>
+
+                    <div class="pm-ring-center">
+                        <span class="pm-time" id="pm-time" role="timer" aria-live="off">25:00</span>
+                        <span class="pm-mode-label" id="pm-mode-label">تمرکز</span>
+                    </div>
+
+                </div>
+
+                <!-- Cycle dots: one dot per focus session before a long break -->
+                <div class="pm-cycle" id="pm-cycle" aria-label="Cycle progress"></div>
+
+                <!-- Controls -->
+                <div class="pm-controls">
+
+                    <button type="button" class="pm-btn pm-btn-ghost" id="pm-reset-btn"
+                            data-pm-i18n-aria="reset" aria-label="شروع دوباره">↺</button>
+
+                    <button type="button" class="pm-btn pm-btn-main" id="pm-start-btn">
+                        <span aria-hidden="true" id="pm-start-icon">▶</span>
+                        <span id="pm-start-text" data-pm-i18n="start">شروع</span>
+                    </button>
+
+                    <button type="button" class="pm-btn pm-btn-ghost" id="pm-skip-btn"
+                            data-pm-i18n-aria="skip" aria-label="رد کردن">⏭</button>
+
+                </div>
+
+                <!-- Link a focus session to an activity from the Daily Planner -->
+                <div class="pm-task">
+
+                    <label for="pm-task-select" data-pm-i18n="taskLabel">روی کدام فعالیت تمرکز می‌کنی؟</label>
+
+                    <select id="pm-task-select">
+                        <!-- Options are created by JavaScript from today's Daily Planner -->
+                        <option value="" data-pm-i18n="taskNone">بدون انتخاب فعالیت</option>
+                    </select>
+
+                    <small id="pm-task-hint" data-pm-i18n="taskHint">فعالیت‌ها از «برنامه‌ریز روزانه» امروز خوانده می‌شن.</small>
+
+                </div>
+
+            </article>
+
+            <!-- ---------- SIDE COLUMN ---------- -->
+            <div class="pm-side">
+
+                <!-- Settings -->
+                <article class="pm-card" aria-labelledby="pm-settings-title">
+
+                    <details class="pm-settings" id="pm-settings" open>
+
+                        <summary>
+                            <h2 id="pm-settings-title" data-pm-i18n="settingsTitle">تنظیمات تایمر ⚙️</h2>
+                        </summary>
+
+                        <form id="pm-settings-form" class="pm-form" novalidate>
+
+                            <div class="pm-form-grid">
+
+                                <div class="pm-field">
+                                    <label for="pm-set-focus" data-pm-i18n="setFocus">مدت تمرکز (دقیقه)</label>
+                                    <input type="number" id="pm-set-focus" min="1" max="180" step="1" inputmode="numeric">
+                                </div>
+
+                                <div class="pm-field">
+                                    <label for="pm-set-short" data-pm-i18n="setShort">استراحت کوتاه (دقیقه)</label>
+                                    <input type="number" id="pm-set-short" min="1" max="60" step="1" inputmode="numeric">
+                                </div>
+
+                                <div class="pm-field">
+                                    <label for="pm-set-long" data-pm-i18n="setLong">استراحت بلند (دقیقه)</label>
+                                    <input type="number" id="pm-set-long" min="1" max="120" step="1" inputmode="numeric">
+                                </div>
+
+                                <div class="pm-field">
+                                    <label for="pm-set-interval" data-pm-i18n="setInterval">استراحت بلند بعد از هر ... دوره</label>
+                                    <input type="number" id="pm-set-interval" min="2" max="10" step="1" inputmode="numeric">
+                                </div>
+
+                            </div>
+
+                            <label class="pm-check">
+                                <input type="checkbox" id="pm-set-autostart">
+                                <span data-pm-i18n="setAutoStart">شروع خودکار دوره بعدی</span>
+                            </label>
+
+                            <label class="pm-check">
+                                <input type="checkbox" id="pm-set-sound">
+                                <span data-pm-i18n="setSound">پخش صدا در پایان هر دوره</span>
+                            </label>
+
+                            <p class="pm-form-error" id="pm-form-error" role="alert" hidden></p>
+
+                            <div class="pm-form-actions">
+                                <button type="submit" class="pm-save-btn" data-pm-i18n="save">ذخیره</button>
+                                <button type="button" class="pm-cancel-btn" id="pm-defaults-btn" data-pm-i18n="defaults">پیش‌فرض</button>
+                            </div>
+
+                        </form>
+
+                    </details>
+
+                </article>
+
+                <!-- Today's sessions -->
+                <article class="pm-card" aria-labelledby="pm-history-title">
+
+                    <div class="pm-card-heading">
+                        <h2 id="pm-history-title" data-pm-i18n="historyTitle">دوره‌های امروز 📋</h2>
+                        <button type="button" class="pm-clear-btn" id="pm-clear-btn" data-pm-i18n="clearToday">پاک کردن</button>
+                    </div>
+
+                    <ul class="pm-history" id="pm-history"></ul>
+
+                    <p class="pm-empty" id="pm-empty" data-pm-i18n="emptyHistory">
+                        امروز هنوز دوره‌ی تمرکزی کامل نکردی 🌸
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+<script src="script.js"></script>
+<script src="nav-links.js"></script>
+<script src="profile.js" defer></script>
+<!-- Focus Timer logic (independent file, wrapped in its own IIFE) -->
+<script src="pomodoro.js"></script>
+
+</body>
+</html>

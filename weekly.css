@@ -1,0 +1,822 @@
+/* ========================================
+   A.S.Planer - Weekly Review Page
+   File: weekly.css
+   Load AFTER style.css.
+   Every selector starts with "wr-" so it can
+   never collide with other pages.
+   Colors come from the variables in style.css
+   (--pink, --white, ...), so light/dark theme
+   works automatically via body.dark-mode.
+======================================== */
+
+
+/* ========================================
+   1. PAGE-LEVEL VARIABLES
+======================================== */
+
+.wr-week-bar,
+.wr-stats,
+.wr-card,
+.wr-grid-two {
+    --wr-radius: 18px;
+    --wr-soft-pink: #FCEEF3;
+    --wr-green: #39865A;
+    --wr-green-bg: #DDF2E5;
+    --wr-danger: #D94F83;
+    --wr-danger-bg: #FFE3ED;
+    --wr-input-bg: var(--background);
+    --wr-bar-hours: #D77E9D;
+    --wr-bar-done: #6FBF92;
+}
+
+body.dark-mode .wr-week-bar,
+body.dark-mode .wr-stats,
+body.dark-mode .wr-card,
+body.dark-mode .wr-grid-two {
+    --wr-soft-pink: #302832;
+    --wr-green: #8FD6AB;
+    --wr-green-bg: #25382D;
+    --wr-danger: #F3A8C2;
+    --wr-danger-bg: #503342;
+    --wr-input-bg: #302D34;
+    --wr-bar-hours: #E18CAB;
+    --wr-bar-done: #7CCBA0;
+}
+
+/* Visible only to screen readers */
+
+.wr-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   2. WEEK NAVIGATION BAR
+======================================== */
+
+.wr-week-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--wr-radius);
+    box-shadow: var(--shadow);
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    animation: wrFadeUp 0.45s ease both;
+}
+
+.wr-week-center {
+    flex: 1 1 220px;
+    min-width: 0;
+    text-align: center;
+}
+
+.wr-week-range {
+    font-size: 18px;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.wr-week-sub {
+    color: var(--pink);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.wr-week-sub:empty {
+    display: none;
+}
+
+.wr-nav-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 11px;
+    background: var(--light-pink);
+    color: var(--pink);
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.wr-nav-btn:hover {
+    background: var(--pink);
+    color: #fff;
+    box-shadow: var(--pink-shadow);
+}
+
+.wr-week-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.wr-week-tools input[type="date"] {
+    padding: 10px 14px;
+    border: 1px solid var(--light-gray);
+    border-radius: 11px;
+    background: var(--wr-input-bg);
+    color: var(--dark);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.wr-week-tools input[type="date"]:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(215, 126, 157, 0.15);
+}
+
+.wr-today-btn {
+    border: 1px solid var(--pink);
+    background: transparent;
+    color: var(--pink);
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.wr-today-btn:hover {
+    background: var(--pink);
+    color: #fff;
+}
+
+
+/* ========================================
+   3. SUMMARY CARDS
+======================================== */
+
+.wr-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.wr-stat-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--wr-radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: wrFadeUp 0.5s ease both;
+}
+
+.wr-stat-card:nth-child(2) { animation-delay: 0.05s; }
+.wr-stat-card:nth-child(3) { animation-delay: 0.10s; }
+.wr-stat-card:nth-child(4) { animation-delay: 0.15s; }
+
+.wr-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--pink-shadow);
+}
+
+.wr-stat-icon {
+    font-size: 22px;
+    display: block;
+}
+
+.wr-stat-card h3 {
+    color: var(--pink);
+    font-size: 28px;
+    margin: 8px 0 4px;
+}
+
+.wr-stat-card p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.wr-stat-card small {
+    display: block;
+    margin-top: 6px;
+    color: var(--gray);
+    font-size: 11px;
+    min-height: 16px;
+}
+
+/* Progress meter inside the "rate" card */
+
+.wr-meter {
+    width: 100%;
+    height: 8px;
+    margin-top: 12px;
+    background: var(--light-gray);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.wr-meter-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #D77E9D, #F0AEC4);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+
+/* ========================================
+   4. GENERIC CARD
+======================================== */
+
+.wr-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--wr-radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 22px;
+    min-width: 0;
+    animation: wrFadeUp 0.55s ease both;
+}
+
+.wr-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.wr-card-heading h2 {
+    font-size: 19px;
+    color: var(--dark);
+}
+
+.wr-grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.wr-grid-two .wr-card {
+    margin-bottom: 22px;
+}
+
+
+/* ========================================
+   5. WEEK CHART (7 columns, CSS only)
+   JavaScript sets the bar heights with the
+   custom property --wr-h (for example "62%").
+======================================== */
+
+.wr-legend {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.wr-legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wr-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.wr-dot-hours { background: var(--wr-bar-hours); }
+.wr-dot-done  { background: var(--wr-bar-done); }
+
+.wr-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.wr-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 6px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--dark);
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    min-width: 0;
+}
+
+.wr-day:hover {
+    background: var(--wr-soft-pink);
+    transform: translateY(-3px);
+}
+
+.wr-day-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.wr-day-date {
+    font-size: 11px;
+    color: var(--gray);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.wr-bars {
+    width: 100%;
+    height: 190px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 22px;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.wr-bar {
+    position: relative;
+    width: 38%;
+    max-width: 26px;
+    height: var(--wr-h, 0%);
+    min-height: 0;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wr-bar-hours { background: var(--wr-bar-hours); }
+.wr-bar-done  { background: var(--wr-bar-done); }
+
+/* A bar with a value gets a minimum height so it stays visible */
+
+.wr-bar.has-value {
+    min-height: 6px;
+}
+
+.wr-bar-value {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--gray);
+    white-space: nowrap;
+}
+
+/* JS adds these classes to .wr-day */
+
+.wr-day.is-today {
+    border-color: var(--pink);
+}
+
+.wr-day.is-today .wr-day-name {
+    color: var(--pink);
+}
+
+.wr-day.is-best {
+    background: var(--wr-green-bg);
+}
+
+.wr-day.is-best .wr-day-name::after {
+    content: " 🏆";
+}
+
+.wr-day.is-empty {
+    opacity: 0.6;
+}
+
+.wr-hint {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   6. HIGHLIGHTS
+======================================== */
+
+.wr-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.wr-highlight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--background);
+    border: 1px solid var(--light-gray);
+    border-radius: 14px;
+    min-width: 0;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.wr-highlight:hover {
+    border-color: var(--pink);
+    box-shadow: var(--pink-shadow);
+}
+
+.wr-highlight > div {
+    min-width: 0;
+}
+
+.wr-highlight-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-pink);
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.wr-highlight-label {
+    color: var(--gray);
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.wr-highlight strong {
+    display: block;
+    color: var(--dark);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+/* JS may add these classes to the "vs last week" value */
+
+.wr-highlight strong.is-up   { color: var(--wr-green); }
+.wr-highlight strong.is-down { color: var(--wr-danger); }
+
+
+/* ========================================
+   7. INSIGHTS
+======================================== */
+
+.wr-insights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wr-insights li {
+    position: relative;
+    padding: 12px 16px;
+    padding-inline-start: 38px;
+    background: var(--wr-soft-pink);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+    animation: wrFadeUp 0.4s ease both;
+}
+
+.wr-insights li::before {
+    content: "🌸";
+    position: absolute;
+    inset-inline-start: 12px;
+    top: 12px;
+    font-size: 14px;
+}
+
+.wr-insights li.is-good::before { content: "✅"; }
+.wr-insights li.is-warn::before { content: "💡"; }
+
+
+/* ========================================
+   8. DAY-BY-DAY TABLE
+======================================== */
+
+.wr-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--light-gray);
+    border-radius: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink) var(--light-gray);
+}
+
+.wr-table-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.wr-table-scroll::-webkit-scrollbar-track {
+    background: var(--light-gray);
+    border-radius: 10px;
+}
+
+.wr-table-scroll::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border-radius: 10px;
+}
+
+.wr-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+}
+
+.wr-table th {
+    background: var(--background);
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 12px 14px;
+    text-align: start;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.wr-table td {
+    padding: 13px 14px;
+    font-size: 13px;
+    color: var(--dark);
+    border-bottom: 1px solid var(--light-gray);
+    vertical-align: middle;
+}
+
+.wr-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.wr-table tbody tr {
+    transition: background var(--transition);
+}
+
+.wr-table tbody tr:hover {
+    background: var(--wr-soft-pink);
+}
+
+.wr-table tbody tr.is-today td:first-child {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+.wr-table td small {
+    display: block;
+    color: var(--gray);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* "Open" link in the last column */
+
+.wr-open-link {
+    display: inline-block;
+    padding: 7px 12px;
+    background: var(--light-pink);
+    color: var(--pink);
+    border-radius: 9px;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all var(--transition);
+}
+
+.wr-open-link:hover {
+    background: var(--pink);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.wr-empty {
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    padding: 18px 10px 4px;
+}
+
+.wr-empty[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   9. ANIMATIONS
+======================================== */
+
+@keyframes wrFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ========================================
+   10. LTR (ENGLISH) SUPPORT
+======================================== */
+
+html[dir="ltr"] .wr-nav-btn {
+    transform: scaleX(-1);
+}
+
+html[dir="ltr"] .wr-nav-btn:active {
+    transform: scaleX(-1) scale(0.97);
+}
+
+
+/* ========================================
+   11. RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .wr-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .wr-grid-two {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .wr-card {
+        padding: 18px;
+    }
+}
+
+
+/* ========================================
+   12. RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .wr-week-bar {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .wr-week-center {
+        order: -1;
+        flex: 1 1 100%;
+    }
+
+    .wr-week-range {
+        font-size: 16px;
+    }
+
+    .wr-nav-btn {
+        flex: 1;
+    }
+
+    .wr-week-tools {
+        flex: 1 1 100%;
+    }
+
+    .wr-week-tools input[type="date"] {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Summary cards: two per row */
+
+    .wr-stats {
+        gap: 8px;
+    }
+
+    .wr-stat-card {
+        padding: 14px 8px;
+    }
+
+    .wr-stat-icon {
+        font-size: 19px;
+    }
+
+    .wr-stat-card h3 {
+        font-size: 22px;
+        margin: 6px 0 3px;
+    }
+
+    .wr-stat-card p {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .wr-card {
+        padding: 14px;
+    }
+
+    /* Chart: keep all 7 days, make them compact */
+
+    .wr-chart {
+        gap: 3px;
+    }
+
+    .wr-day {
+        padding: 8px 2px;
+        gap: 8px;
+    }
+
+    .wr-day-name {
+        font-size: 11px;
+    }
+
+    .wr-day-date {
+        font-size: 9px;
+    }
+
+    .wr-bars {
+        height: 150px;
+        gap: 3px;
+    }
+
+    .wr-bar {
+        width: 42%;
+        max-width: 14px;
+        border-radius: 5px 5px 0 0;
+    }
+
+    .wr-bar-value {
+        font-size: 9px;
+    }
+
+    .wr-day.is-best .wr-day-name::after {
+        content: "";
+    }
+
+    /* Highlights: one per row */
+
+    .wr-highlights {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ========================================
+   13. SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+    .wr-stat-card h3 {
+        font-size: 19px;
+    }
+
+    .wr-stat-card p {
+        font-size: 10px;
+    }
+
+    .wr-bars {
+        height: 130px;
+    }
+
+    .wr-day-name {
+        font-size: 10px;
+    }
+
+    .wr-bar-value {
+        display: none;
+    }
+}
+
+
+/* ========================================
+   14. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wr-week-bar,
+    .wr-stat-card,
+    .wr-card,
+    .wr-insights li {
+        animation: none !important;
+    }
+
+    .wr-bar,
+    .wr-meter-fill {
+        transition: none !important;
+    }
+}

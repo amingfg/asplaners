@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A.S.Planer | Exam Countdown</title>
+    <link rel="icon" type="image/png" href="lo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Exam Countdown page styles (independent file, prefix: cd-) -->
+    <link rel="stylesheet" href="countdown.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+         SIDEBAR
+    ===================================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>A.S.Planer</h1>
+            <span>PERSONAL PLANNER</span>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button">
+            ☰
+            <span data-i18n="mainMenu">منوی اصلی</span>
+        </button>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span>🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>📅</span>
+                <span data-i18n="calendar">Calendar</span>
+            </a>
+
+            <!-- New pages (text is translated by countdown.js) -->
+            <a href="daily.html" class="nav-link">
+                <span>🕒</span>
+                <span data-cd-i18n="navDaily">برنامه‌ریز روزانه</span>
+            </a>
+
+            <a href="weekly.html" class="nav-link">
+                <span>📈</span>
+                <span data-cd-i18n="navWeekly">مرور هفتگی</span>
+            </a>
+
+            <a href="pomodoro.html" class="nav-link">
+                <span>⏲️</span>
+                <span data-cd-i18n="navPomodoro">تایمر تمرکز</span>
+            </a>
+
+            <a href="timetable.html" class="nav-link">
+                <span>🏫</span>
+                <span data-cd-i18n="navTimetable">برنامه‌ی هفتگی درسی</span>
+            </a>
+
+            <a href="habit-calendar.html" class="nav-link">
+                <span>🗓️</span>
+                <span data-cd-i18n="navHabitCalendar">تقویم عادت‌ها</span>
+            </a>
+
+            <!-- NEW: Exam Countdown -->
+            <a href="countdown.html" class="nav-link active">
+                <span>⏳</span>
+                <span data-cd-i18n="navCountdown">شمارش معکوس امتحان</span>
+            </a>
+
+            <a href="goals.html" class="nav-link">
+                <span>🎯</span>
+                <span data-i18n="goals">Goals</span>
+            </a>
+
+            <a href="habits.html" class="nav-link">
+                <span>🌱</span>
+                <span data-i18n="habits">Habits</span>
+            </a>
+
+            <a href="notes.html" class="nav-link">
+                <span>📝</span>
+                <span data-i18n="notes">Notes</span>
+            </a>
+
+            <a href="charts.html" class="nav-link">
+                <span>📊</span>
+                <span data-i18n="charts">Charts</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙️</span>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-cd-i18n="pageTitle">شمارش معکوس امتحان ⏳</h1>
+                <p data-cd-i18n="pageSubtitle">ببین تا هر امتحان چند روز مونده و برای آن آماده شو 🌸</p>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html" class="profile-main-link">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="defaultAvatar">👤</span>
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+                    </div>
+
+                    <div class="profile-info">
+                        <p data-i18n="myProfile">My Profile</p>
+                        <span id="profileName">Your Name</span>
+                    </div>
+
+                </a>
+
+                <a href="profile.html" class="profile-edit-btn" title="Edit Profile">✏️</a>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             NEAREST EXAM (hero card)
+             JavaScript fills it; it is hidden when no exam is ahead.
+        ===================================== -->
+        <section class="cd-hero" id="cd-hero" aria-labelledby="cd-hero-label" hidden>
+
+            <div class="cd-hero-info">
+                <p class="cd-hero-label" id="cd-hero-label" data-cd-i18n="heroLabel">نزدیک‌ترین امتحان</p>
+                <h2 class="cd-hero-title" id="cd-hero-title">—</h2>
+                <p class="cd-hero-date" id="cd-hero-date"></p>
+            </div>
+
+            <!-- Live countdown: days, hours, minutes -->
+            <div class="cd-hero-timer" role="timer" aria-live="off">
+
+                <div class="cd-unit">
+                    <strong id="cd-hero-days">0</strong>
+                    <span data-cd-i18n="unitDays">روز</span>
+                </div>
+
+                <div class="cd-unit">
+                    <strong id="cd-hero-hours">0</strong>
+                    <span data-cd-i18n="unitHours">ساعت</span>
+                </div>
+
+                <div class="cd-unit">
+                    <strong id="cd-hero-minutes">0</strong>
+                    <span data-cd-i18n="unitMinutes">دقیقه</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             SUMMARY CARDS
+        ===================================== -->
+        <section class="cd-stats" aria-label="Exam summary">
+
+            <div class="cd-stat-card">
+                <span class="cd-stat-icon">📌</span>
+                <h3 id="cd-stat-upcoming">0</h3>
+                <p data-cd-i18n="statUpcoming">امتحان پیش رو</p>
+            </div>
+
+            <div class="cd-stat-card">
+                <span class="cd-stat-icon">🔥</span>
+                <h3 id="cd-stat-week">0</h3>
+                <p data-cd-i18n="statWeek">امتحان در ۷ روز آینده</p>
+            </div>
+
+            <div class="cd-stat-card">
+                <span class="cd-stat-icon">⏱️</span>
+                <h3 id="cd-stat-nearest">—</h3>
+                <p data-cd-i18n="statNearest">روز تا نزدیک‌ترین امتحان</p>
+            </div>
+
+            <div class="cd-stat-card">
+                <span class="cd-stat-icon">✅</span>
+                <h3 id="cd-stat-past">0</h3>
+                <p data-cd-i18n="statPast">امتحان گذشته</p>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             TOOLBAR
+        ===================================== -->
+        <section class="cd-toolbar" aria-label="Exam tools">
+
+            <button type="button" class="cd-add-btn" id="cd-add-btn">
+                <span aria-hidden="true">＋</span>
+                <span data-cd-i18n="addExam">افزودن امتحان</span>
+            </button>
+
+            <!-- Filter tabs -->
+            <div class="cd-tabs" id="cd-tabs" role="tablist">
+                <button type="button" class="cd-tab is-active" data-filter="upcoming" role="tab"
+                        aria-selected="true" data-cd-i18n="tabUpcoming">پیش رو</button>
+                <button type="button" class="cd-tab" data-filter="past" role="tab"
+                        aria-selected="false" data-cd-i18n="tabPast">گذشته</button>
+                <button type="button" class="cd-tab" data-filter="all" role="tab"
+                        aria-selected="false" data-cd-i18n="tabAll">همه</button>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             EXAM LIST
+             Cards are created by JavaScript.
+        ===================================== -->
+        <section class="cd-card" aria-labelledby="cd-list-title">
+
+            <div class="cd-card-heading">
+                <h2 id="cd-list-title" data-cd-i18n="listTitle">امتحان‌های من 📚</h2>
+            </div>
+
+            <ul class="cd-list" id="cd-list"></ul>
+
+            <p class="cd-empty" id="cd-empty" data-cd-i18n="emptyUpcoming" hidden>
+                امتحان پیش‌رویی ثبت نشده. با «افزودن امتحان» شروع کن 🌸
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             ADD / EDIT EXAM DIALOG
+        ===================================== -->
+        <dialog class="cd-dialog" id="cd-dialog" aria-labelledby="cd-dialog-title">
+
+            <form class="cd-form" id="cd-form" method="dialog" novalidate>
+
+                <div class="cd-dialog-head">
+                    <h2 id="cd-dialog-title" data-cd-i18n="dialogAdd">افزودن امتحان</h2>
+                    <button type="button" class="cd-close-btn" id="cd-close-btn"
+                            data-cd-i18n-aria="close" aria-label="بستن">✕</button>
+                </div>
+
+                <div class="cd-field">
+                    <label for="cd-subject" data-cd-i18n="fieldSubject">نام درس</label>
+                    <!-- Suggestions come from the subjects saved on the Charts page -->
+                    <input type="text" id="cd-subject" list="cd-subject-list" maxlength="40"
+                           autocomplete="off" data-cd-i18n-placeholder="phSubject" placeholder="مثلاً ریاضی">
+                    <datalist id="cd-subject-list"></datalist>
+                </div>
+
+                <div class="cd-field">
+                    <label for="cd-title" data-cd-i18n="fieldTitle">عنوان امتحان (اختیاری)</label>
+                    <input type="text" id="cd-title" maxlength="50" autocomplete="off"
+                           data-cd-i18n-placeholder="phTitle" placeholder="مثلاً میان‌ترم فصل ۱ تا ۳">
+                </div>
+
+                <div class="cd-field-row">
+                    <div class="cd-field">
+                        <label for="cd-date" data-cd-i18n="fieldDate">تاریخ</label>
+                        <input type="date" id="cd-date">
+                    </div>
+
+                    <div class="cd-field">
+                        <label for="cd-time" data-cd-i18n="fieldTime">ساعت (اختیاری)</label>
+                        <input type="time" id="cd-time">
+                    </div>
+                </div>
+
+                <div class="cd-field">
+                    <label for="cd-note" data-cd-i18n="fieldNote">یادداشت (اختیاری)</label>
+                    <textarea id="cd-note" rows="3" maxlength="200"
+                              data-cd-i18n-placeholder="phNote" placeholder="مثلاً حتماً فرمول‌ها را مرور کنم"></textarea>
+                </div>
+
+                <p class="cd-form-error" id="cd-form-error" role="alert" hidden></p>
+
+                <div class="cd-dialog-actions">
+                    <button type="button" class="cd-delete-btn" id="cd-delete-btn" data-cd-i18n="delete" hidden>حذف</button>
+                    <button type="button" class="cd-cancel-btn" id="cd-cancel-btn" data-cd-i18n="cancel">انصراف</button>
+                    <button type="submit" class="cd-save-btn" data-cd-i18n="save">ذخیره</button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+    </main>
+
+</div>
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+<script src="script.js"></script>
+<script src="nav-links.js"></script>
+<script src="profile.js" defer></script>
+<!-- Exam Countdown logic (independent file, wrapped in its own IIFE) -->
+<script src="countdown.js"></script>
+
+</body>
+</html>

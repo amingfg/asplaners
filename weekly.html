@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A.S.Planer | Weekly Review</title>
+    <link rel="icon" type="image/png" href="lo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Weekly Review page styles (independent file, prefix: wr-) -->
+    <link rel="stylesheet" href="weekly.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+         SIDEBAR
+    ===================================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>A.S.Planer</h1>
+            <span>PERSONAL PLANNER</span>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button">
+            ☰
+            <span data-i18n="mainMenu">منوی اصلی</span>
+        </button>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span>🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>📅</span>
+                <span data-i18n="calendar">Calendar</span>
+            </a>
+
+            <!-- Daily Planner (text is translated by weekly.js) -->
+            <a href="daily.html" class="nav-link">
+                <span>🕒</span>
+                <span data-wr-i18n="navDaily">برنامه‌ریز روزانه</span>
+            </a>
+
+            <!-- NEW: Weekly Review -->
+            <a href="weekly.html" class="nav-link active">
+                <span>📈</span>
+                <span data-wr-i18n="navWeekly">مرور هفتگی</span>
+            </a>
+
+            <a href="goals.html" class="nav-link">
+                <span>🎯</span>
+                <span data-i18n="goals">Goals</span>
+            </a>
+
+            <a href="habits.html" class="nav-link">
+                <span>🌱</span>
+                <span data-i18n="habits">Habits</span>
+            </a>
+
+            <a href="notes.html" class="nav-link">
+                <span>📝</span>
+                <span data-i18n="notes">Notes</span>
+            </a>
+
+            <a href="charts.html" class="nav-link">
+                <span>📊</span>
+                <span data-i18n="charts">Charts</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙️</span>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-wr-i18n="pageTitle">مرور هفتگی 📈</h1>
+                <p data-wr-i18n="pageSubtitle">ببین این هفته چقدر برنامه‌ریزی کردی و چقدر انجام دادی 🌸</p>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html" class="profile-main-link">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="defaultAvatar">👤</span>
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+                    </div>
+
+                    <div class="profile-info">
+                        <p data-i18n="myProfile">My Profile</p>
+                        <span id="profileName">Your Name</span>
+                    </div>
+
+                </a>
+
+                <a href="profile.html" class="profile-edit-btn" title="Edit Profile">✏️</a>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             WEEK NAVIGATION BAR
+        ===================================== -->
+        <section class="wr-week-bar" aria-label="Week selection">
+
+            <button type="button" class="wr-nav-btn" id="wr-next-week"
+                    data-wr-i18n-aria="nextWeek" aria-label="هفته بعد">❮</button>
+
+            <div class="wr-week-center">
+                <h2 class="wr-week-range" id="wr-week-range">—</h2>
+                <p class="wr-week-sub" id="wr-week-sub"></p>
+            </div>
+
+            <button type="button" class="wr-nav-btn" id="wr-prev-week"
+                    data-wr-i18n-aria="prevWeek" aria-label="هفته قبل">❯</button>
+
+            <div class="wr-week-tools">
+                <label for="wr-date-input" class="wr-sr-only" data-wr-i18n="pickWeekDate">انتخاب یک روز از هفته</label>
+                <input type="date" id="wr-date-input">
+                <button type="button" class="wr-today-btn" id="wr-this-week-btn" data-wr-i18n="thisWeek">این هفته</button>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             SUMMARY CARDS
+        ===================================== -->
+        <section class="wr-stats" aria-label="Week summary">
+
+            <div class="wr-stat-card">
+                <span class="wr-stat-icon">✅</span>
+                <h3 id="wr-stat-done">0</h3>
+                <p data-wr-i18n="statDone">برنامه‌های انجام‌شده</p>
+                <small id="wr-stat-done-sub"></small>
+            </div>
+
+            <div class="wr-stat-card">
+                <span class="wr-stat-icon">🎯</span>
+                <h3 id="wr-stat-rate">0%</h3>
+                <p data-wr-i18n="statRate">درصد انجام</p>
+                <div class="wr-meter" aria-hidden="true">
+                    <div class="wr-meter-fill" id="wr-rate-fill"></div>
+                </div>
+            </div>
+
+            <div class="wr-stat-card">
+                <span class="wr-stat-icon">⏱️</span>
+                <h3 id="wr-stat-hours">0</h3>
+                <p data-wr-i18n="statHours">ساعت برنامه‌ریزی‌شده</p>
+                <small id="wr-stat-hours-sub"></small>
+            </div>
+
+            <div class="wr-stat-card">
+                <span class="wr-stat-icon">🧩</span>
+                <h3 id="wr-stat-activities">0</h3>
+                <p data-wr-i18n="statActivities">فعالیت در برنامه روزانه</p>
+                <small id="wr-stat-activities-sub"></small>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             WEEK CHART (7 days, Saturday to Friday)
+        ===================================== -->
+        <section class="wr-card" aria-labelledby="wr-chart-title">
+
+            <div class="wr-card-heading">
+                <h2 id="wr-chart-title" data-wr-i18n="chartTitle">نمای هفته 🌷</h2>
+
+                <ul class="wr-legend">
+                    <li><span class="wr-dot wr-dot-hours"></span><span data-wr-i18n="legendHours">ساعت برنامه‌ریزی</span></li>
+                    <li><span class="wr-dot wr-dot-done"></span><span data-wr-i18n="legendDone">برنامه انجام‌شده</span></li>
+                </ul>
+            </div>
+
+            <div class="wr-chart" id="wr-chart">
+
+                <!-- One column per day. JavaScript fills labels, bars and values. -->
+                <a class="wr-day" data-day="0" href="daily.html">
+                    <span class="wr-day-name"></span>
+                    <div class="wr-bars">
+                        <div class="wr-bar wr-bar-hours"><span class="wr-bar-value"></span></div>
+                        <div class="wr-bar wr-bar-done"><span class="wr-bar-value"></span></div>
+                    </div>
+                    <span class="wr-day-date"></span>
+                </a>
+
+                <a class="wr-day" data-day="1" href="daily.html">
+                    <span class="wr-day-name"></span>
+                    <div class="wr-bars">
+                        <div class="wr-bar wr-bar-hours"><span class="wr-bar-value"></span></div>
+                        <div class="wr-bar wr-bar-done"><span class="wr-bar-value"></span></div>
+                    </div>
+                    <span class="wr-day-date"></span>
+                </a>
+
+                <a class="wr-day" data-day="2" href="daily.html">
+                    <span class="wr-day-name"></span>
+                    <div class="wr-bars">
+                        <div class="wr-bar wr-bar-hours"><span class="wr-bar-value"></span></div>
+                        <div class="wr-bar wr-bar-done"><span class="wr-bar-value"></span></div>
+                    </div>
+                    <span class="wr-day-date"></span>
+                </a>
+
+                <a class="wr-day" data-day="3" href="daily.html">
+                    <span class="wr-day-name"></span>
+                    <div class="wr-bars">
+                        <div class="wr-bar wr-bar-hours"><span class="wr-bar-value"></span></div>
+                        <div class="wr-bar wr-bar-done"><span class="wr-bar-value"></span></div>
+                    </div>
+                    <span class="wr-day-date"></span>
+                </a>
+
+                <a class="wr-day" data-day="4" href="daily.html">
+                    <span class="wr-day-name"></span>
+                    <div class="wr-bars">
+                        <div class="wr-bar wr-bar-hours"><span class="wr-bar-value"></span></div>
+                        <div class="wr-bar wr-bar-done"><span class="wr-bar-value"></span></div>
+                    </div>
+                    <span class="wr-day-date"></span>
+                </a>
+
+                <a class="wr-day" data-day="5" href="daily.html">
+                    <span class="wr-day-name"></span>
+                    <div class="wr-bars">
+                        <div class="wr-bar wr-bar-hours"><span class="wr-bar-value"></span></div>
+                        <div class="wr-bar wr-bar-done"><span class="wr-bar-value"></span></div>
+                    </div>
+                    <span class="wr-day-date"></span>
+                </a>
+
+                <a class="wr-day" data-day="6" href="daily.html">
+                    <span class="wr-day-name"></span>
+                    <div class="wr-bars">
+                        <div class="wr-bar wr-bar-hours"><span class="wr-bar-value"></span></div>
+                        <div class="wr-bar wr-bar-done"><span class="wr-bar-value"></span></div>
+                    </div>
+                    <span class="wr-day-date"></span>
+                </a>
+
+            </div>
+
+            <p class="wr-hint" data-wr-i18n="chartHint">برای دیدن برنامه‌ی هر روز، روی ستون همان روز بزن.</p>
+
+        </section>
+
+        <!-- =====================================
+             HIGHLIGHTS + INSIGHTS
+        ===================================== -->
+        <section class="wr-grid-two">
+
+            <!-- Highlights -->
+            <article class="wr-card" aria-labelledby="wr-highlights-title">
+
+                <div class="wr-card-heading">
+                    <h2 id="wr-highlights-title" data-wr-i18n="highlightsTitle">نکته‌های برجسته ✨</h2>
+                </div>
+
+                <div class="wr-highlights">
+
+                    <div class="wr-highlight">
+                        <span class="wr-highlight-icon">🏆</span>
+                        <div>
+                            <p class="wr-highlight-label" data-wr-i18n="bestDay">بهترین روز هفته</p>
+                            <strong id="wr-best-day">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="wr-highlight">
+                        <span class="wr-highlight-icon">🔥</span>
+                        <div>
+                            <p class="wr-highlight-label" data-wr-i18n="busiestDay">پرمشغله‌ترین روز</p>
+                            <strong id="wr-busiest-day">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="wr-highlight">
+                        <span class="wr-highlight-icon">🌿</span>
+                        <div>
+                            <p class="wr-highlight-label" data-wr-i18n="freeDays">روزهای بدون برنامه</p>
+                            <strong id="wr-free-days">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="wr-highlight">
+                        <span class="wr-highlight-icon">📌</span>
+                        <div>
+                            <p class="wr-highlight-label" data-wr-i18n="vsLastWeek">نسبت به هفته قبل</p>
+                            <strong id="wr-vs-last">—</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- Insights (sentences generated by JavaScript) -->
+            <article class="wr-card" aria-labelledby="wr-insights-title">
+
+                <div class="wr-card-heading">
+                    <h2 id="wr-insights-title" data-wr-i18n="insightsTitle">جمع‌بندی هفته 💬</h2>
+                </div>
+
+                <ul class="wr-insights" id="wr-insights"></ul>
+
+            </article>
+
+        </section>
+
+        <!-- =====================================
+             DAY-BY-DAY TABLE
+        ===================================== -->
+        <section class="wr-card" aria-labelledby="wr-days-title">
+
+            <div class="wr-card-heading">
+                <h2 id="wr-days-title" data-wr-i18n="daysTitle">جزئیات روزها 🗓️</h2>
+            </div>
+
+            <div class="wr-table-scroll">
+
+                <table class="wr-table" id="wr-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col" data-wr-i18n="colDay">روز</th>
+                            <th scope="col" data-wr-i18n="colTasks">برنامه‌ها</th>
+                            <th scope="col" data-wr-i18n="colActivities">فعالیت‌ها</th>
+                            <th scope="col" data-wr-i18n="colHours">ساعت</th>
+                            <th scope="col" data-wr-i18n="colOpen">مشاهده</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Seven rows are created by JavaScript -->
+                    <tbody id="wr-table-body"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="wr-empty" id="wr-empty" data-wr-i18n="emptyWeek" hidden>
+                برای این هفته هنوز چیزی ثبت نشده 🌸
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+<script src="script.js"></script>
+<script src="nav-links.js"></script>
+<script src="profile.js" defer></script>
+<!-- Weekly Review logic (independent file, wrapped in its own IIFE) -->
+<script src="weekly.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A.S.Planer | Habit Calendar</title>
+    <link rel="icon" type="image/png" href="lo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Habit Calendar page styles (independent file, prefix: hc-) -->
+    <link rel="stylesheet" href="habit-calendar.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+         SIDEBAR
+    ===================================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>A.S.Planer</h1>
+            <span>PERSONAL PLANNER</span>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button">
+            ☰
+            <span data-i18n="mainMenu">منوی اصلی</span>
+        </button>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span>🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>📅</span>
+                <span data-i18n="calendar">Calendar</span>
+            </a>
+
+            <!-- New pages (text is translated by habit-calendar.js) -->
+            <a href="daily.html" class="nav-link">
+                <span>🕒</span>
+                <span data-hc-i18n="navDaily">برنامه‌ریز روزانه</span>
+            </a>
+
+            <a href="weekly.html" class="nav-link">
+                <span>📈</span>
+                <span data-hc-i18n="navWeekly">مرور هفتگی</span>
+            </a>
+
+            <a href="pomodoro.html" class="nav-link">
+                <span>⏲️</span>
+                <span data-hc-i18n="navPomodoro">تایمر تمرکز</span>
+            </a>
+
+            <a href="timetable.html" class="nav-link">
+                <span>🏫</span>
+                <span data-hc-i18n="navTimetable">برنامه‌ی هفتگی درسی</span>
+            </a>
+
+            <!-- NEW: Habit Calendar -->
+            <a href="habit-calendar.html" class="nav-link active">
+                <span>🗓️</span>
+                <span data-hc-i18n="navHabitCalendar">تقویم عادت‌ها</span>
+            </a>
+
+            <a href="goals.html" class="nav-link">
+                <span>🎯</span>
+                <span data-i18n="goals">Goals</span>
+            </a>
+
+            <a href="habits.html" class="nav-link">
+                <span>🌱</span>
+                <span data-i18n="habits">Habits</span>
+            </a>
+
+            <a href="notes.html" class="nav-link">
+                <span>📝</span>
+                <span data-i18n="notes">Notes</span>
+            </a>
+
+            <a href="charts.html" class="nav-link">
+                <span>📊</span>
+                <span data-i18n="charts">Charts</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙️</span>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-hc-i18n="pageTitle">تقویم عادت‌ها 🗓️</h1>
+                <p data-hc-i18n="pageSubtitle">ببین هر عادت در هر روز ماه انجام شده یا نه و زنجیره‌ات رو نگه دار 🌱</p>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html" class="profile-main-link">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="defaultAvatar">👤</span>
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+                    </div>
+
+                    <div class="profile-info">
+                        <p data-i18n="myProfile">My Profile</p>
+                        <span id="profileName">Your Name</span>
+                    </div>
+
+                </a>
+
+                <a href="profile.html" class="profile-edit-btn" title="Edit Profile">✏️</a>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             HABIT PICKER
+             (options are read from the Habits page by JavaScript)
+        ===================================== -->
+        <section class="hc-picker" aria-label="Habit selection">
+
+            <div class="hc-picker-field">
+                <label for="hc-habit-select" data-hc-i18n="pickHabit">عادت را انتخاب کن</label>
+                <select id="hc-habit-select"></select>
+            </div>
+
+            <p class="hc-picker-note" data-hc-i18n="trackNote">
+                تاریخچه از اولین باری که این صفحه را باز می‌کنی ذخیره می‌شه. روزهای گذشته را هم می‌تونی با کلیک روی همان روز علامت بزنی.
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             SUMMARY CARDS
+        ===================================== -->
+        <section class="hc-stats" aria-label="Habit summary">
+
+            <div class="hc-stat-card">
+                <span class="hc-stat-icon">🔥</span>
+                <h3 id="hc-stat-streak">0</h3>
+                <p data-hc-i18n="statStreak">زنجیره‌ی فعلی (روز)</p>
+            </div>
+
+            <div class="hc-stat-card">
+                <span class="hc-stat-icon">🏆</span>
+                <h3 id="hc-stat-best">0</h3>
+                <p data-hc-i18n="statBest">بهترین زنجیره (روز)</p>
+            </div>
+
+            <div class="hc-stat-card">
+                <span class="hc-stat-icon">✅</span>
+                <h3 id="hc-stat-month">0</h3>
+                <p data-hc-i18n="statMonth">انجام‌شده در این ماه</p>
+                <div class="hc-meter" aria-hidden="true">
+                    <div class="hc-meter-fill" id="hc-month-fill"></div>
+                </div>
+            </div>
+
+            <div class="hc-stat-card">
+                <span class="hc-stat-icon">🌱</span>
+                <h3 id="hc-stat-total">0</h3>
+                <p data-hc-i18n="statTotal">کل روزهای انجام‌شده</p>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             MONTH CALENDAR
+        ===================================== -->
+        <section class="hc-card" aria-labelledby="hc-month-title">
+
+            <!-- Month navigation -->
+            <div class="hc-month-bar">
+
+                <button type="button" class="hc-nav-btn" id="hc-next-month"
+                        data-hc-i18n-aria="nextMonth" aria-label="ماه بعد">❮</button>
+
+                <div class="hc-month-center">
+                    <h2 class="hc-month-title" id="hc-month-title">—</h2>
+                    <p class="hc-month-sub" id="hc-month-sub"></p>
+                </div>
+
+                <button type="button" class="hc-nav-btn" id="hc-prev-month"
+                        data-hc-i18n-aria="prevMonth" aria-label="ماه قبل">❯</button>
+
+                <button type="button" class="hc-today-btn" id="hc-this-month-btn" data-hc-i18n="thisMonth">این ماه</button>
+
+            </div>
+
+            <!-- Weekday names (Saturday first), filled by JavaScript -->
+            <div class="hc-weekdays" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- Day cells (buttons) are created by JavaScript -->
+            <div class="hc-grid" id="hc-grid" role="grid"></div>
+
+            <ul class="hc-legend">
+                <li><span class="hc-dot hc-dot-done"></span><span data-hc-i18n="legendDone">انجام شده</span></li>
+                <li><span class="hc-dot hc-dot-missed"></span><span data-hc-i18n="legendMissed">انجام نشده</span></li>
+                <li><span class="hc-dot hc-dot-today"></span><span data-hc-i18n="legendToday">امروز</span></li>
+                <li><span class="hc-dot hc-dot-future"></span><span data-hc-i18n="legendFuture">روزهای آینده</span></li>
+            </ul>
+
+            <p class="hc-hint" data-hc-i18n="gridHint">برای علامت زدن یا برداشتن علامت، روی روز مورد نظر بزن.</p>
+
+        </section>
+
+        <!-- =====================================
+             ALL HABITS THIS MONTH
+        ===================================== -->
+        <section class="hc-card" aria-labelledby="hc-overview-title">
+
+            <div class="hc-card-heading">
+                <h2 id="hc-overview-title" data-hc-i18n="overviewTitle">همه‌ی عادت‌ها در این ماه 🌷</h2>
+            </div>
+
+            <!-- One row per habit, created by JavaScript -->
+            <ul class="hc-overview" id="hc-overview"></ul>
+
+        </section>
+
+        <!-- Shown when the Habits page has no habits yet -->
+        <section class="hc-card hc-empty-card" id="hc-empty" hidden>
+            <p data-hc-i18n="emptyHabits">هنوز عادتی ثبت نکردی 🌷</p>
+            <a href="habits.html" class="hc-empty-link" data-hc-i18n="goHabits">رفتن به صفحه‌ی عادت‌ها</a>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+<script src="script.js"></script>
+<script src="nav-links.js"></script>
+<script src="profile.js" defer></script>
+<!-- Habit Calendar logic (independent file, wrapped in its own IIFE) -->
+<script src="habit-calendar.js"></script>
+
+</body>
+</html>

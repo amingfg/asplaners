@@ -1,0 +1,595 @@
+/* ========================================
+   A.S.Planer - Happy Birthday Page
+   File: birthday.css
+   Load AFTER style.css.
+   Every selector starts with "bd-" so it can
+   never collide with other pages.
+   Colors come from the variables in style.css
+   (--pink, --white, ...), so light/dark theme
+   works automatically via body.dark-mode.
+
+   Classes that JavaScript will add later:
+   - .bd-cake.is-out           (candles blown out)
+   - .bd-confetti-piece        (created inside #bd-confetti;
+                                JS sets --bd-x, --bd-delay,
+                                --bd-duration, --bd-color, --bd-rotate)
+======================================== */
+
+
+/* ========================================
+   1. PAGE-LEVEL VARIABLES
+======================================== */
+
+.bd-hero,
+.bd-card {
+    --bd-radius: 22px;
+    --bd-soft-pink: #FCEEF3;
+    --bd-input-bg: var(--background);
+    --bd-cake-top: #FFF4F8;
+    --bd-cake-bottom: #F4B6CB;
+    --bd-cake-plate: #E9DCE2;
+    --bd-candle: #FFD8A8;
+    --bd-flame: #FFB84D;
+    --bd-paper: #FFFDF9;
+    --bd-paper-line: #F3DCE5;
+}
+
+body.dark-mode .bd-hero,
+body.dark-mode .bd-card {
+    --bd-soft-pink: #302832;
+    --bd-input-bg: #302D34;
+    --bd-cake-top: #F3E3EA;
+    --bd-cake-bottom: #C9708F;
+    --bd-cake-plate: #4B434D;
+    --bd-candle: #E7BE8A;
+    --bd-flame: #FFC96B;
+    --bd-paper: #2B2830;
+    --bd-paper-line: #433843;
+}
+
+
+/* ========================================
+   2. HERO (greeting + cake)
+======================================== */
+
+.bd-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 38px 24px 28px;
+    margin-bottom: 22px;
+    text-align: center;
+    border-radius: var(--bd-radius);
+    background: linear-gradient(135deg, #FDE3EC 0%, #F8C5D6 100%);
+    box-shadow: var(--pink-shadow);
+    overflow: hidden;
+    animation: bdFadeUp 0.5s ease both;
+}
+
+body.dark-mode .bd-hero {
+    background: linear-gradient(135deg, #3B2A35 0%, #5A3446 100%);
+}
+
+.bd-hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+}
+
+.bd-hero-label {
+    color: var(--pink);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.bd-hero-title {
+    margin-top: 8px;
+    font-size: 32px;
+    line-height: 1.5;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+.bd-hero-sub {
+    margin-top: 8px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.bd-cake-hint {
+    position: relative;
+    z-index: 2;
+    min-height: 20px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   3. CAKE (pure CSS)
+======================================== */
+
+.bd-cake {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+    margin-top: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform var(--transition);
+}
+
+.bd-cake:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.bd-cake:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 8px;
+    border-radius: 16px;
+}
+
+/* Candles */
+
+.bd-candles {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+    margin-bottom: -2px;
+}
+
+.bd-candle {
+    position: relative;
+    display: block;
+    width: 10px;
+    height: 38px;
+    border-radius: 4px 4px 0 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--bd-candle) 0 6px,
+        #FFFFFF 6px 12px
+    );
+}
+
+body.dark-mode .bd-candle {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--bd-candle) 0 6px,
+        #F4E6D6 6px 12px
+    );
+}
+
+/* Flame */
+
+.bd-flame {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 50%;
+    width: 12px;
+    height: 20px;
+    margin-inline-start: -6px;
+    margin-block-end: 3px;
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(circle at 50% 70%, #FFF6D8 0%, var(--bd-flame) 55%, #FF8A3D 100%);
+    box-shadow: 0 0 14px 4px rgba(255, 184, 77, 0.55);
+    transform-origin: 50% 100%;
+    animation: bdFlicker 1.2s ease-in-out infinite;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bd-candle:nth-child(2) .bd-flame { animation-delay: 0.25s; }
+.bd-candle:nth-child(3) .bd-flame { animation-delay: 0.5s; }
+
+/* Candles blown out */
+
+.bd-cake.is-out .bd-flame {
+    opacity: 0;
+    transform: scale(0.2);
+    animation: none;
+    box-shadow: none;
+}
+
+/* A little smoke after the flame goes out */
+
+.bd-cake.is-out .bd-candle::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 50%;
+    width: 6px;
+    height: 6px;
+    margin-inline-start: -3px;
+    border-radius: 50%;
+    background: var(--gray);
+    opacity: 0;
+    animation: bdSmoke 1.6s ease-out 1;
+}
+
+/* Cake body */
+
+.bd-cake-body {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.bd-cake-top {
+    position: relative;
+    display: block;
+    height: 46px;
+    border-radius: 16px 16px 6px 6px;
+    background: var(--bd-cake-top);
+    box-shadow: inset 0 -8px 0 rgba(215, 126, 157, 0.18);
+}
+
+/* Dripping icing */
+.bd-cake-top::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    height: 18px;
+    border-radius: 16px 16px 0 0;
+    background:
+        radial-gradient(circle at 12% 100%, var(--bd-cake-bottom) 0 7px, transparent 8px),
+        radial-gradient(circle at 36% 100%, var(--bd-cake-bottom) 0 7px, transparent 8px),
+        radial-gradient(circle at 62% 100%, var(--bd-cake-bottom) 0 7px, transparent 8px),
+        radial-gradient(circle at 88% 100%, var(--bd-cake-bottom) 0 7px, transparent 8px),
+        var(--bd-cake-bottom);
+}
+
+.bd-cake-bottom {
+    display: block;
+    height: 58px;
+    margin-top: -4px;
+    border-radius: 6px 6px 18px 18px;
+    background: var(--bd-cake-bottom);
+    box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.07);
+}
+
+.bd-cake-plate {
+    display: block;
+    width: 118%;
+    height: 12px;
+    margin: 0 -9%;
+    border-radius: 0 0 30px 30px;
+    background: var(--bd-cake-plate);
+}
+
+
+/* ========================================
+   4. CONFETTI
+======================================== */
+
+.bd-confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bd-confetti-piece {
+    position: absolute;
+    inset-block-start: -16px;
+    inset-inline-start: var(--bd-x, 50%);
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--bd-color, #D77E9D);
+    opacity: 0;
+    transform: rotate(var(--bd-rotate, 0deg));
+    animation: bdConfetti var(--bd-duration, 3s) ease-in var(--bd-delay, 0s) 1 forwards;
+}
+
+
+/* ========================================
+   5. GENERIC CARD
+======================================== */
+
+.bd-card {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: var(--bd-radius);
+    box-shadow: var(--shadow);
+    padding: 26px;
+    margin-bottom: 22px;
+    min-width: 0;
+    animation: bdFadeUp 0.55s ease both;
+}
+
+.bd-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.bd-card-heading h2 {
+    font-size: 20px;
+    color: var(--dark);
+}
+
+
+/* ========================================
+   6. THE LETTER
+======================================== */
+
+.bd-letter {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 30px 32px;
+    background: var(--bd-paper);
+    border: 1px solid var(--bd-paper-line);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(215, 126, 157, 0.12);
+    color: var(--dark);
+    font-size: 16px;
+    line-height: 2.3;
+    text-align: start;
+}
+
+/* Soft ruled-paper lines */
+.bd-letter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 36px,
+        var(--bd-paper-line) 36px 37px
+    );
+    opacity: 0.35;
+}
+
+.bd-letter > * {
+    position: relative;
+}
+
+.bd-letter p + p {
+    margin-top: 18px;
+}
+
+.bd-letter-opening {
+    color: var(--pink);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bd-letter-closing {
+    padding-top: 16px;
+    border-top: 1px dashed var(--bd-paper-line);
+    color: var(--pink);
+    font-weight: bold;
+}
+
+
+/* ========================================
+   7. COUNTDOWN TO THE NEXT BIRTHDAY
+======================================== */
+
+.bd-count {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.bd-count-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.bd-count-field label {
+    color: var(--gray);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bd-count-field input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--light-gray);
+    border-radius: 11px;
+    background: var(--bd-input-bg);
+    color: var(--dark);
+    font: inherit;
+    font-size: 14px;
+    direction: ltr;
+    text-align: center;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.bd-count-field input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(215, 126, 157, 0.15);
+}
+
+.bd-count-result {
+    flex: 2 1 260px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--bd-soft-pink);
+    border-radius: 16px;
+}
+
+.bd-count-result strong {
+    flex-shrink: 0;
+    min-width: 56px;
+    color: var(--pink);
+    font-size: 36px;
+    line-height: 1.1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.bd-count-result span {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   8. ANIMATIONS
+======================================== */
+
+@keyframes bdFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bdFlicker {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    25%      { transform: scale(1.08, 0.94) rotate(2deg); }
+    50%      { transform: scale(0.95, 1.08) rotate(-1deg); }
+    75%      { transform: scale(1.04, 0.97) rotate(3deg); }
+}
+
+@keyframes bdSmoke {
+    0%   { opacity: 0.55; transform: translateY(0) scale(1); }
+    100% { opacity: 0;    transform: translateY(-34px) scale(3); }
+}
+
+@keyframes bdConfetti {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--bd-rotate, 0deg));
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(460px) rotate(calc(var(--bd-rotate, 0deg) + 540deg));
+    }
+}
+
+
+/* ========================================
+   9. RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+    .bd-hero {
+        padding: 32px 20px 24px;
+    }
+
+    .bd-hero-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 650px) {
+    .bd-hero {
+        padding: 28px 14px 22px;
+        gap: 14px;
+    }
+
+    .bd-hero-title {
+        font-size: 23px;
+    }
+
+    .bd-cake {
+        width: 168px;
+    }
+
+    .bd-candles {
+        gap: 28px;
+    }
+
+    .bd-card {
+        padding: 18px;
+    }
+
+    .bd-letter {
+        padding: 22px 18px;
+        font-size: 15px;
+        line-height: 2.2;
+    }
+
+    .bd-letter-opening {
+        font-size: 18px;
+    }
+
+    .bd-count {
+        gap: 14px;
+    }
+
+    .bd-count-result {
+        padding: 12px 14px;
+    }
+
+    .bd-count-result strong {
+        font-size: 30px;
+    }
+
+    @keyframes bdConfetti {
+        0%   { opacity: 1; transform: translateY(0) rotate(var(--bd-rotate, 0deg)); }
+        100% { opacity: 0; transform: translateY(380px) rotate(calc(var(--bd-rotate, 0deg) + 540deg)); }
+    }
+}
+
+@media (max-width: 380px) {
+    .bd-hero-title {
+        font-size: 20px;
+    }
+
+    .bd-cake {
+        width: 150px;
+    }
+
+    .bd-count-result {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .bd-hero,
+    .bd-card {
+        animation: none;
+    }
+
+    .bd-flame {
+        animation: none;
+    }
+
+    .bd-cake,
+    .bd-flame,
+    .bd-count-field input {
+        transition: none;
+    }
+
+    .bd-confetti {
+        display: none;
+    }
+
+    .bd-cake.is-out .bd-candle::after {
+        animation: none;
+    }
+}

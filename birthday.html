@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A.S.Planer | Happy Birthday</title>
+    <link rel="icon" type="image/png" href="lo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Happy Birthday page styles (independent file, prefix: bd-) -->
+    <link rel="stylesheet" href="birthday.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+         SIDEBAR
+    ===================================== -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>A.S.Planer</h1>
+            <span>PERSONAL PLANNER</span>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button">
+            ☰
+            <span data-i18n="mainMenu">منوی اصلی</span>
+        </button>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <span>🏠</span>
+                <span data-i18n="dashboard">Dashboard</span>
+            </a>
+
+            <a href="calendar.html" class="nav-link">
+                <span>📅</span>
+                <span data-i18n="calendar">Calendar</span>
+            </a>
+
+            <!-- Other new pages (text is translated by nav-links.js / birthday.js) -->
+            <a href="daily.html" class="nav-link">
+                <span>🕒</span>
+                <span data-bd-i18n="navDaily">برنامه‌ریز روزانه</span>
+            </a>
+
+            <a href="weekly.html" class="nav-link">
+                <span>📈</span>
+                <span data-bd-i18n="navWeekly">مرور هفتگی</span>
+            </a>
+
+            <a href="pomodoro.html" class="nav-link">
+                <span>⏲️</span>
+                <span data-bd-i18n="navPomodoro">تایمر تمرکز</span>
+            </a>
+
+            <a href="timetable.html" class="nav-link">
+                <span>🏫</span>
+                <span data-bd-i18n="navTimetable">برنامه‌ی هفتگی درسی</span>
+            </a>
+
+            <a href="habit-calendar.html" class="nav-link">
+                <span>🗓️</span>
+                <span data-bd-i18n="navHabitCalendar">تقویم عادت‌ها</span>
+            </a>
+
+            <a href="countdown.html" class="nav-link">
+                <span>⏳</span>
+                <span data-bd-i18n="navCountdown">شمارش معکوس امتحان</span>
+            </a>
+
+            <!-- NEW: Happy Birthday -->
+            <a href="birthday.html" class="nav-link active">
+                <span>🎂</span>
+                <span data-bd-i18n="navBirthday">تولدت مبارک</span>
+            </a>
+
+            <a href="goals.html" class="nav-link">
+                <span>🎯</span>
+                <span data-i18n="goals">Goals</span>
+            </a>
+
+            <a href="habits.html" class="nav-link">
+                <span>🌱</span>
+                <span data-i18n="habits">Habits</span>
+            </a>
+
+            <a href="notes.html" class="nav-link">
+                <span>📝</span>
+                <span data-i18n="notes">Notes</span>
+            </a>
+
+            <a href="charts.html" class="nav-link">
+                <span>📊</span>
+                <span data-i18n="charts">Charts</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link">
+                    <span>⚙️</span>
+                    <span data-i18n="settings">Settings</span>
+                </a>
+            </div>
+
+        </nav>
+
+    </aside>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-bd-i18n="pageTitle">تولدت مبارک 🎂</h1>
+                <p data-bd-i18n="pageSubtitle">یک صفحه‌ی کوچک، فقط برای تو 🌸</p>
+            </div>
+
+            <!-- MY PROFILE -->
+            <div class="profile" id="profileSection">
+
+                <a href="profile.html" class="profile-main-link">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="defaultAvatar">👤</span>
+                        <img id="profileImage" src="" alt="Profile Picture" hidden>
+                    </div>
+
+                    <div class="profile-info">
+                        <p data-i18n="myProfile">My Profile</p>
+                        <span id="profileName">Your Name</span>
+                    </div>
+
+                </a>
+
+                <a href="profile.html" class="profile-edit-btn" title="Edit Profile">✏️</a>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             HERO: GREETING + CAKE
+             Tap the cake to blow out the candles (JavaScript adds
+             confetti and the "is-out" state to the flames).
+        ===================================== -->
+        <section class="bd-hero" aria-labelledby="bd-hero-title">
+
+            <!-- Confetti pieces are created here by JavaScript -->
+            <div class="bd-confetti" id="bd-confetti" aria-hidden="true"></div>
+
+            <div class="bd-hero-text">
+                <p class="bd-hero-label" data-bd-i18n="heroLabel">امروز روز توئه</p>
+                <h2 class="bd-hero-title" id="bd-hero-title" data-bd-i18n="heroTitle">تولدت مبارک سحری 🎉</h2>
+                <p class="bd-hero-sub" data-bd-i18n="heroSub">آرزو کن و شمع‌ها رو فوت کن</p>
+            </div>
+
+            <button type="button" class="bd-cake" id="bd-cake" data-bd-i18n-aria="cakeLabel"
+                    aria-label="کیک تولد؛ برای فوت کردن شمع‌ها بزن">
+
+                <span class="bd-candles" aria-hidden="true">
+                    <span class="bd-candle"><i class="bd-flame"></i></span>
+                    <span class="bd-candle"><i class="bd-flame"></i></span>
+                    <span class="bd-candle"><i class="bd-flame"></i></span>
+                </span>
+
+                <span class="bd-cake-body" aria-hidden="true">
+                    <span class="bd-cake-top"></span>
+                    <span class="bd-cake-bottom"></span>
+                    <span class="bd-cake-plate"></span>
+                </span>
+
+            </button>
+
+            <p class="bd-cake-hint" id="bd-cake-hint" data-bd-i18n="cakeHint">برای فوت کردن شمع‌ها روی کیک بزن 🕯️</p>
+
+        </section>
+
+        <!-- =====================================
+             THE BIRTHDAY MESSAGE
+             Written in Persian on purpose: it stays as it is
+             in both languages (lang / dir are set on the block).
+        ===================================== -->
+        <section class="bd-card bd-letter-card" aria-labelledby="bd-letter-title">
+
+            <div class="bd-card-heading">
+                <h2 id="bd-letter-title" data-bd-i18n="letterTitle">یه نامه برای تو 💌</h2>
+            </div>
+
+            <article class="bd-letter" lang="fa" dir="rtl">
+
+                <p class="bd-letter-opening">
+                    تولدت مبارک قشنگ‌ترین اتفاق زندگی من:)
+                </p>
+
+                <p>
+                    نمی‌دونم چطور باید تمام حس خوبی که بودنت بهم می‌ده رو توی چند تا جمله جا بدم،
+                    فقط می‌دونم از وقتی وارد زندگیم شدی، خیلی چیزها برام قشنگ‌تر شدن.
+                    تو فقط یه آدم معمولی توی زندگیم نیستی؛ کسی هستی که با بودنش،
+                    حتی ساده‌ترین لحظه‌ها رو برام دوست‌داشتنی می‌کنه.
+                </p>
+
+                <p>
+                    امیدوارم سال جدید زندگیت پر از اتفاق‌های قشنگ، آرامش، خنده‌های از ته دل
+                    و رسیدن به تمام آرزوهایی باشه که توی قلبت داری.
+                    امیدوارم هیچ‌وقت لبخند از روی لبات محو نشه و همیشه دلت خوش باشه.
+                </p>
+
+                <p>
+                    می‌خوام بدونی که بودنت برام ارزشمنده و خوشحالم که تو رو توی زندگیم دارم.
+                    امیدوارم روزهای قشنگ زیادی رو کنار هم تجربه کنیم و کلی خاطره بسازیم.
+                </p>
+
+                <p>
+                    تا ابد کنار همیم تا ابد من عاشقتم و تا ابد بهم عشق میورزیم سحری:)
+                    اینم بدون که امین همیشه حواسش بهت هست و تلاشاتو برای زندگیت و زندگیمون میبینه
+                    و با تمام وجودش بهت افتخار میکنه عشق قشنگ امین:)
+                </p>
+
+                <p class="bd-letter-closing">
+                    تولدت مبارک عزیزترین امین؛ امیدوارم دنیا همون‌قدر که تو برای من قشنگی، برات قشنگ باشه.
+                    دوست دارم اندازه اسمونا. 🤍
+                </p>
+
+            </article>
+
+        </section>
+
+        
+
+<!-- =====================================
+     SCRIPTS
+===================================== -->
+<script src="script.js"></script>
+<script src="nav-links.js"></script>
+<script src="profile.js" defer></script>
+<!-- Happy Birthday logic (independent file, wrapped in its own IIFE) -->
+<script src="birthday.js"></script>
+
+</body>
+</html>

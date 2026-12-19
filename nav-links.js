@@ -1,9 +1,9 @@
 // =====================================
 // A.S.Planer - Shared sidebar links (nav-links.js)
 // -------------------------------------
-// Makes sure every page's sidebar shows the seven new pages
+// Makes sure every page's sidebar shows the six new pages
 // (Daily Planner, Weekly Review, Focus Timer, Class Timetable,
-// Habit Calendar, Exam Countdown, Happy Birthday) in the same order, with
+// Habit Calendar, Exam Countdown) in the same order, with
 // Persian / English labels.
 //
 // - Missing links are added right after the "Calendar" link.
@@ -21,8 +21,7 @@
         { href: "pomodoro.html", icon: "⏲️", key: "navPomodoro" },
         { href: "timetable.html", icon: "🏫", key: "navTimetable" },
         { href: "habit-calendar.html", icon: "🗓️", key: "navHabitCalendar" },
-        { href: "countdown.html", icon: "⏳", key: "navCountdown" },
-        { href: "birthday.html", icon: "🎂", key: "navBirthday" }
+        { href: "countdown.html", icon: "⏳", key: "navCountdown" }
     ];
 
     const dictionary = {
@@ -32,8 +31,7 @@
             navPomodoro: "تایمر تمرکز",
             navTimetable: "برنامه‌ی هفتگی درسی",
             navHabitCalendar: "تقویم عادت‌ها",
-            navCountdown: "شمارش معکوس امتحان",
-            navBirthday: "تولدت مبارک"
+            navCountdown: "شمارش معکوس امتحان"
         },
         en: {
             navDaily: "Daily Planner",
@@ -41,8 +39,7 @@
             navPomodoro: "Focus Timer",
             navTimetable: "Class Timetable",
             navHabitCalendar: "Habit Calendar",
-            navCountdown: "Exam Countdown",
-            navBirthday: "Happy Birthday"
+            navCountdown: "Exam Countdown"
         }
     };
 

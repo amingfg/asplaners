@@ -10,7 +10,6 @@ A.S.Planer - راهنمای پروژه
 - timetable.html      برنامه‌ی هفتگی درسی    (as-planer-timetable)
 - habit-calendar.html تقویم عادت‌ها          (as-planer-habit-history)
 - countdown.html      شمارش معکوس امتحان    (as-planer-countdown)
-- birthday.html       تولدت مبارک (متن تولد + کیک + شمارش تا تولد)  (as-planer-birthday)
 - nav-links.js        فایل مشترک: لینک صفحه‌های جدید را (با ترجمه‌ی فارسی/انگلیسی) به منوی کناری همه‌ی صفحه‌ها اضافه می‌کند.
 
 تغییر در فایل‌های قبلی: فقط یک خط <script src="nav-links.js"></script> به صفحه‌های
